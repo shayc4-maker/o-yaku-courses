@@ -124,7 +124,7 @@ export const defaultProps: ExplainerProps = {
     shop: { maxSec: 4, caption: null, voice: 'בחנות תמצאו עצים, כלי עבודה, מצע וכלי קרמיקה.', audio: 'rec-shop.mp3' },
     outro: { maxSec: 5.6, caption: null, voice: 'שואלים, מקבלים תשובה, וממשיכים ללמוד. הצטרפו עכשיו.', audio: 'rec-outro.mp3' },
   },
-  music: 'music/fantasy-quest.mp3', // Pixabay "Fantasy Adventure Quest" (Alex Morgan), normalized -16 LUFS; not in git
+  music: 'music/koto-dance.mp3', // Pixabay "Koto Dance" (kaazoom, 30s edit) looped x4 with crossfades, -16 LUFS; not in git
   // The Fairlight mix was timed to the previous site simulation; re-mix for the real-site version.
   soundtrack: null,
   voiceId: 'kfiqnWKpE9m8HkyjWdgl',
