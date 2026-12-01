@@ -8,7 +8,7 @@
  * the page-coordinate boxes of the elements the video's cursor and camera need. No outside
  * network: every non-localhost request is aborted. The flow follows the current site exactly:
  * home as a guest → header "התחברות לפטרון" → (Patreon stands in by redirect) → back on the
- * home page as a member ("מנוי פעיל") → juniper question →
+ * home page as a member ("גישה מלאה לאתר") → juniper question →
  * five server stages → answer with grouped sources.
  */
 import { createRequire } from 'node:module';
@@ -66,7 +66,7 @@ await shot('home', { headerLogin: connection.getByRole('button'), connection, in
 // 2. Header login → (redirect stands in for Patreon) → back on the same page as a member.
 await connection.getByRole('button', { name: 'התחברות לפטרון' }).click();
 await page.waitForURL((u) => !u.search.includes('patreon_ticket') && !u.pathname.includes('/sb/'), { timeout: 15000 });
-await connection.getByText('מנוי פעיל').waitFor();
+await connection.getByText('גישה מלאה לאתר').waitFor();
 await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForLoadState('networkidle');
 await shot('home-member', { connection, input: input(), submit: submit(), questionArea: page.locator('.oy-home-hero') });
