@@ -55,7 +55,7 @@ export function Explainer(props: ExplainerProps) {
     ['patreon', p + 8, clipFrom],
     ['articles', tl.tour + TOUR_BEATS[0] + 12, tl.tour + TOUR_BEATS[2]],
     ['ceramics', tl.tour + TOUR_BEATS[2] + 12, tl.tour + TOUR_BEATS[4]],
-    ['shop', tl.tour + TOUR_BEATS[4] + 12, tl.outro],
+    ['shop', tl.tour + TOUR_BEATS[4] + 4, tl.outro],
     ['outro', tl.outro + 10, tl.total],
   ];
 

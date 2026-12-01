@@ -112,17 +112,16 @@ export const defaultProps: ExplainerProps = {
   },
   narration: {
     intro: { maxSec: 4.3, caption: null, voice: 'כל מה שנאמר בשיעורים ובלייבים של O-YAKU, במקום אחד.', audio: 'rec-intro.mp3' },
-    // Until the re-recording: the earlier "check" take, which describes the same moment.
-    login: { maxSec: 4.5, caption: 'מתחברים לפטרון מהכפתור בראש העמוד, וחוזרים לאותו עמוד', voice: 'מתחברים עם חשבון הפטרון בלחיצה אחת, וחוזרים ישר לאתר.', audio: 'rec-check.mp3' },
+    login: { maxSec: 4.5, caption: 'מתחברים לפטרון מהכפתור בראש העמוד, וחוזרים לאותו עמוד', voice: 'מתחברים לחשבון הפטרון בלחיצה אחת, וחוזרים ישר לאתר.', audio: 'rec-login.mp3' },
     ask: { maxSec: 6.3, caption: 'שואלים כל שאלה בתחום הבונסאי', voice: 'שואלים כל שאלה בתחום הבונסאי. למשל: איך מרכיבים עלווה על ערער?', audio: 'rec-ask.mp3' },
-    answer: { maxSec: 7.8, caption: 'התשובה נבנית מהשיעורים, עם מקור וזמן בהקלטה לכל קטע', voice: 'התשובה נבנית מתוך השיעורים והלייבים עצמם, עם מקור לכל קטע.', audio: 'rec-answer.mp3' },
+    answer: { maxSec: 7.8, caption: 'התשובה נבנית מהשיעורים, עם מקור וזמן בהקלטה לכל קטע', voice: 'התשובה נבנית מתוך השיעורים והלייבים עצמם, עם מקור וזמן בהקלטה לכל קטע.', audio: 'rec-answer.mp3' },
     toLive: { maxSec: 3.5, caption: 'וכל מקור מוביל לשיעור עצמו בפטרון', voice: 'רוצים לשמוע את ההסבר המלא? לחיצה אחת,', audio: 'rec-toLive.mp3' },
     // the live clip starts right after this line
-    patreon: { maxSec: 3.1, caption: 'השיעור נפתח בפטרון · ההסבר נמצא ב-20:05–22:12', voice: 'ואתם ברגע המדויק בלייב.', audio: 'rec-patreon.mp3' },
-    // Tour (captions come from the tour beats); voice added with the re-recording.
-    articles: { maxSec: 4, caption: null, voice: 'באתר יש גם מאמרים ותיעוד של עצים לאורך שנים.', audio: null },
-    ceramics: { maxSec: 7, caption: null, voice: 'בסטודיו אני מייצר כלי בונסאי בהתאמה אישית. במחשבון באתר מכניסים מידות וצורה, ומקבלים הדמיה ומחיר משוער.', audio: null },
-    shop: { maxSec: 4, caption: null, voice: 'ובחנות תמצאו עצים, כלי עבודה, מצע וכלי קרמיקה.', audio: null },
+    patreon: { maxSec: 3.1, caption: 'השיעור נפתח בפטרון · ההסבר נמצא ב-20:05–22:12', voice: 'ואתם בשיעור עצמו, בפטרון.', audio: 'rec-patreon.mp3' },
+    // Tour (captions come from the tour beats).
+    articles: { maxSec: 4, caption: null, voice: 'באתר יש גם מאמרים ותיעוד של עצים לאורך שנים.', audio: 'rec-articles.mp3' },
+    ceramics: { maxSec: 7, caption: null, voice: 'בסטודיו אני מייצר כלי בונסאי בהתאמה אישית. במחשבון באתר מכניסים מידות וצורה, ומקבלים הדמיה ומחיר משוער.', audio: 'rec-ceramics.mp3' },
+    shop: { maxSec: 4, caption: null, voice: 'בחנות תמצאו עצים, כלי עבודה, מצע וכלי קרמיקה.', audio: 'rec-shop.mp3' },
     outro: { maxSec: 5.6, caption: null, voice: 'שואלים, מקבלים תשובה, וממשיכים ללמוד. הצטרפו עכשיו.', audio: 'rec-outro.mp3' },
   },
   music: 'music/fantasy-quest.mp3', // Pixabay "Fantasy Adventure Quest" (Alex Morgan), normalized -16 LUFS; not in git
