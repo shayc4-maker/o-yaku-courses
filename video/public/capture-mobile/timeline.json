@@ -4,7 +4,7 @@
   "h": 932,
   "dpr": 2.5
  },
- "question": "מתי אפשר לעשות הברכת אוויר לנשירים?",
+ "question": "מתי אפשר לעשות הברכות אוויר לנשירים?",
  "shots": [
   {
    "name": "home",
@@ -318,6 +318,13 @@
    "name": "main-type-35",
    "file": "036-main-type-35.jpg",
    "height": 3500,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "main-type-36",
+   "file": "037-main-type-36.jpg",
+   "height": 3500,
    "boxes": {
     "input": {
      "x": 137,
@@ -336,7 +343,7 @@
   },
   {
    "name": "main-stage-sent",
-   "file": "037-main-stage-sent.jpg",
+   "file": "038-main-stage-sent.jpg",
    "height": 3798,
    "boxes": {
     "waiting": {
@@ -350,7 +357,7 @@
   },
   {
    "name": "main-stage-approved",
-   "file": "038-main-stage-approved.jpg",
+   "file": "039-main-stage-approved.jpg",
    "height": 3798,
    "boxes": {
     "waiting": {
@@ -364,7 +371,7 @@
   },
   {
    "name": "main-stage-retrieval",
-   "file": "039-main-stage-retrieval.jpg",
+   "file": "040-main-stage-retrieval.jpg",
    "height": 3798,
    "boxes": {
     "waiting": {
@@ -378,7 +385,7 @@
   },
   {
    "name": "main-stage-selection",
-   "file": "040-main-stage-selection.jpg",
+   "file": "041-main-stage-selection.jpg",
    "height": 3798,
    "boxes": {
     "waiting": {
@@ -392,7 +399,7 @@
   },
   {
    "name": "main-stage-generation",
-   "file": "041-main-stage-generation.jpg",
+   "file": "042-main-stage-generation.jpg",
    "height": 3798,
    "boxes": {
     "waiting": {
@@ -406,7 +413,7 @@
   },
   {
    "name": "main-stage-references",
-   "file": "042-main-stage-references.jpg",
+   "file": "043-main-stage-references.jpg",
    "height": 3798,
    "boxes": {
     "waiting": {
@@ -420,24 +427,24 @@
   },
   {
    "name": "main-answer",
-   "file": "043-main-answer.jpg",
-   "height": 5598,
+   "file": "044-main-answer.jpg",
+   "height": 6448,
    "boxes": {
     "answer": {
      "x": 30,
      "y": 572,
      "w": 370,
-     "h": 2079
+     "h": 2928
     },
     "sourcesHeading": {
      "x": 30,
-     "y": 1190,
+     "y": 1571,
      "w": 370,
      "h": 22
     },
     "source1Link": {
      "x": 30,
-     "y": 1358,
+     "y": 1739,
      "w": 332,
      "h": 44
     }
@@ -446,7 +453,7 @@
   },
   {
    "name": "q1-typed",
-   "file": "044-q1-typed.jpg",
+   "file": "045-q1-typed.jpg",
    "height": 3500,
    "boxes": {
     "input": {
@@ -466,7 +473,7 @@
   },
   {
    "name": "q1-answer",
-   "file": "045-q1-answer.jpg",
+   "file": "046-q1-answer.jpg",
    "height": 4218,
    "boxes": {
     "answer": {
@@ -492,7 +499,7 @@
   },
   {
    "name": "q2-typed",
-   "file": "046-q2-typed.jpg",
+   "file": "047-q2-typed.jpg",
    "height": 3500,
    "boxes": {
     "input": {
@@ -512,7 +519,7 @@
   },
   {
    "name": "q2-answer",
-   "file": "047-q2-answer.jpg",
+   "file": "048-q2-answer.jpg",
    "height": 4669,
    "boxes": {
     "answer": {
@@ -538,7 +545,7 @@
   },
   {
    "name": "q3-typed",
-   "file": "048-q3-typed.jpg",
+   "file": "049-q3-typed.jpg",
    "height": 3500,
    "boxes": {
     "input": {
@@ -558,24 +565,24 @@
   },
   {
    "name": "q3-answer",
-   "file": "049-q3-answer.jpg",
-   "height": 4298,
+   "file": "050-q3-answer.jpg",
+   "height": 4446,
    "boxes": {
     "answer": {
      "x": 30,
      "y": 572,
      "w": 370,
-     "h": 779
+     "h": 926
     },
     "sourcesHeading": {
      "x": 30,
-     "y": 904,
+     "y": 1030,
      "w": 370,
      "h": 22
     },
     "source1Link": {
      "x": 30,
-     "y": 1051,
+     "y": 1199,
      "w": 332,
      "h": 44
     }
