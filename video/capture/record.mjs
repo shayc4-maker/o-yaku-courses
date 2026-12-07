@@ -26,7 +26,7 @@ mkdirSync(out, { recursive: true });
 
 const QUESTION = 'איך מרכיבים עלווה חדשה על ערער?';
 const PORT = Number(process.env.CAPTURE_PORT || 8765);
-const W = 1600, H = 888, DPR = 2;
+const W = Number(process.env.CAPTURE_W || 1600), H = Number(process.env.CAPTURE_H || 888), DPR = Number(process.env.CAPTURE_DPR || 2);
 
 const server = await serve(root, PORT);
 const browser = await chromium.launch();

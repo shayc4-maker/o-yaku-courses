@@ -1,0 +1,433 @@
+{
+ "viewport": {
+  "w": 430,
+  "h": 932,
+  "dpr": 2.5
+ },
+ "question": "איך מרכיבים עלווה חדשה על ערער?",
+ "shots": [
+  {
+   "name": "home",
+   "file": "000-home.jpg",
+   "height": 3649,
+   "boxes": {
+    "headerLogin": {
+     "x": 24,
+     "y": 65,
+     "w": 131,
+     "h": 44
+    },
+    "connection": {
+     "x": 24,
+     "y": 58,
+     "w": 382,
+     "h": 51
+    },
+    "input": {
+     "x": 41,
+     "y": 586,
+     "w": 348,
+     "h": 54
+    },
+    "submit": {
+     "x": 24,
+     "y": 642,
+     "w": 382,
+     "h": 54
+    },
+    "questionArea": {
+     "x": 0,
+     "y": 374,
+     "w": 430,
+     "h": 638
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "home-member",
+   "file": "001-home-member.jpg",
+   "height": 3649,
+   "boxes": {
+    "connection": {
+     "x": 24,
+     "y": 58,
+     "w": 382,
+     "h": 51
+    },
+    "input": {
+     "x": 41,
+     "y": 586,
+     "w": 348,
+     "h": 54
+    },
+    "submit": {
+     "x": 24,
+     "y": 642,
+     "w": 382,
+     "h": 54
+    },
+    "questionArea": {
+     "x": 0,
+     "y": 374,
+     "w": 430,
+     "h": 638
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-01",
+   "file": "002-type-01.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-02",
+   "file": "003-type-02.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-03",
+   "file": "004-type-03.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-04",
+   "file": "005-type-04.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-05",
+   "file": "006-type-05.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-06",
+   "file": "007-type-06.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-07",
+   "file": "008-type-07.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-08",
+   "file": "009-type-08.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-09",
+   "file": "010-type-09.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-10",
+   "file": "011-type-10.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-11",
+   "file": "012-type-11.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-12",
+   "file": "013-type-12.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-13",
+   "file": "014-type-13.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-14",
+   "file": "015-type-14.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-15",
+   "file": "016-type-15.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-16",
+   "file": "017-type-16.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-17",
+   "file": "018-type-17.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-18",
+   "file": "019-type-18.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-19",
+   "file": "020-type-19.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-20",
+   "file": "021-type-20.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-21",
+   "file": "022-type-21.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-22",
+   "file": "023-type-22.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-23",
+   "file": "024-type-23.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-24",
+   "file": "025-type-24.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-25",
+   "file": "026-type-25.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-26",
+   "file": "027-type-26.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-27",
+   "file": "028-type-27.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-28",
+   "file": "029-type-28.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-29",
+   "file": "030-type-29.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-30",
+   "file": "031-type-30.jpg",
+   "height": 3649,
+   "boxes": {},
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "type-31",
+   "file": "032-type-31.jpg",
+   "height": 3649,
+   "boxes": {
+    "input": {
+     "x": 41,
+     "y": 586,
+     "w": 348,
+     "h": 54
+    },
+    "submit": {
+     "x": 24,
+     "y": 642,
+     "w": 382,
+     "h": 54
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "stage-sent",
+   "file": "033-stage-sent.jpg",
+   "height": 3947,
+   "boxes": {
+    "waiting": {
+     "x": 272,
+     "y": 1046,
+     "w": 85,
+     "h": 26
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "stage-approved",
+   "file": "034-stage-approved.jpg",
+   "height": 3947,
+   "boxes": {
+    "waiting": {
+     "x": 37,
+     "y": 1085,
+     "w": 356,
+     "h": 160
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "stage-retrieval",
+   "file": "035-stage-retrieval.jpg",
+   "height": 3947,
+   "boxes": {
+    "waiting": {
+     "x": 37,
+     "y": 1085,
+     "w": 356,
+     "h": 160
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "stage-selection",
+   "file": "036-stage-selection.jpg",
+   "height": 3947,
+   "boxes": {
+    "waiting": {
+     "x": 37,
+     "y": 1085,
+     "w": 356,
+     "h": 160
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "stage-generation",
+   "file": "037-stage-generation.jpg",
+   "height": 3947,
+   "boxes": {
+    "waiting": {
+     "x": 37,
+     "y": 1085,
+     "w": 356,
+     "h": 160
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "stage-references",
+   "file": "038-stage-references.jpg",
+   "height": 3947,
+   "boxes": {
+    "waiting": {
+     "x": 37,
+     "y": 1085,
+     "w": 356,
+     "h": 160
+    }
+   },
+   "url": "http://localhost:8765/"
+  },
+  {
+   "name": "answer",
+   "file": "039-answer.jpg",
+   "height": 5108,
+   "boxes": {
+    "answer": {
+     "x": 24,
+     "y": 1032,
+     "w": 382,
+     "h": 1439
+    },
+    "sourcesHeading": {
+     "x": 24,
+     "y": 1708,
+     "w": 382,
+     "h": 22
+    },
+    "source3": {
+     "x": 140,
+     "y": 2092,
+     "w": 237,
+     "h": 26
+    },
+    "source3Link": {
+     "x": 133,
+     "y": 2199,
+     "w": 93,
+     "h": 25
+    },
+    "followUp": {
+     "x": 24,
+     "y": 2414,
+     "w": 382,
+     "h": 57
+    }
+   },
+   "url": "http://localhost:8765/"
+  }
+ ],
+ "errors": []
+}
