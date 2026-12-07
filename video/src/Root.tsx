@@ -2,7 +2,7 @@ import { Composition } from 'remotion';
 import { defaultProps, narratedProps, type ExplainerProps } from './content';
 import { Explainer, timeline } from './Explainer';
 import { FPS, H, W } from './theme';
-import { Vertical, VERTICAL_FRAMES, VW, VH } from './Vertical';
+import { Vertical, VERTICAL_FRAMES, VW, VH, V } from './Vertical';
 
 export function RemotionRoot() {
   // Explainer = live clip with its own sound; ExplainerNarrated = work shots with voice-over.

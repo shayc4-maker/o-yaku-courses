@@ -75,13 +75,13 @@ function Sources() {
   return (<><Phone file={a.file} scroll={ease(f, 0, 40, 900, 1130)}><Hl b={a.boxes.source1Link} at={45} /></Phone><Caption text={'לכל משפט: מאיזה שיעור,\nובאיזו דקה'} size={60} /></>);
 }
 
-const QF = 60;
+const QF = 105;
 function Quick() {
   const f = useCurrentFrame();
   const i = Math.min(2, Math.floor(f / QF)), g = f - i * QF;
   const typed = shots[`q${i + 1}-typed`], ans = shots[`q${i + 1}-answer`];
-  const showAns = g >= 16;
-  return (<><Phone file={(showAns ? ans : typed).file} scroll={showAns ? ease(g, 16, 30, 90, 460) : 90} />
+  const showAns = g >= 30;
+  return (<><Phone file={(showAns ? ans : typed).file} scroll={ease(g, 34, 80, 90, 230)} />
     <Caption text="ועוד שאלה, ועוד אחת…" size={60} /></>);
 }
 
