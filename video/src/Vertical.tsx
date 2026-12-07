@@ -86,10 +86,10 @@ function Quick() {
 }
 
 const STATS: [number, string, string][] = [
-  [40, '+', 'שעות שיעורים ולייבים מוקלטים'],
-  [53, '', 'שיעורים במאגר'],
+  [50, '+', 'שעות תוכן'],
   [26, '', 'מיני עצים'],
-  [13, '', 'נושאים: גיזום, העתקה, חוטים, הרכבה, הברכה…'],
+  [0, '', 'מחזורי עבודה שנתיים מפורטים'],
+  [2, '', 'לייבים חדשים כל חודש'],
 ];
 function Stats() {
   const f = useCurrentFrame();
@@ -101,7 +101,7 @@ function Stats() {
         const v = Math.round(ease(f, at, at + 30, 0, n));
         return (
           <div key={label} style={{ display: 'flex', alignItems: 'baseline', gap: 34, opacity: o, transform: `translateX(${(1 - o) * -40}px)` }}>
-            <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 1, color: C.clay600, minWidth: 250, textAlign: 'center', direction: 'ltr' }}>{v}{plus}</div>
+            <div style={{ fontFamily: DISPLAY, fontSize: 150, lineHeight: 1, color: C.clay600, minWidth: 250, textAlign: 'center', direction: 'ltr' }}>{n ? `${v}${plus}` : '✓'}</div>
             <div style={{ fontFamily: BODY, fontSize: 46, lineHeight: 1.25, color: C.stone700 }}>{label}</div>
           </div>
         );
@@ -110,31 +110,40 @@ function Stats() {
   );
 }
 
-export const V = { hook: 75, problem: 100, one: 80, typing: 70, stages: 120, answer: 150, sources: 105, quick: 3 * QF, stats: 135, nog: 120, logo: 105 };
+export const V = { hook: 75, problem: 170, one: 160, typing: 70, stages: 120, answer: 150, sources: 105, quick: 3 * QF, stats: 135, nog: 150, logo: 105 };
 export const VERTICAL_FRAMES = Object.values(V).reduce((a, b) => a + b, 0);
+
+const starts = (() => { let t = 0; const o: Record<string, [number, number]> = {}; for (const [k, d] of Object.entries(V)) { o[k] = [t, t + d]; t += d; } return o; })();
+function musicVol(fr: number) {
+  const voiced = ['hook', 'problem', 'one', 'nog'].some((k) => fr >= starts[k][0] - 4 && fr < starts[k][1] - 6);
+  const edge = interpolate(fr, [0, 15, VERTICAL_FRAMES - 30, VERTICAL_FRAMES], [0, 1, 1, 0], { extrapolateRight: 'clamp' });
+  return edge * (voiced ? 0.1 : 0.32);
+}
 
 export function Vertical() {
   const f = useCurrentFrame();
   let t = 0;
+  const VOICE: Partial<Record<keyof typeof V, string>> = { hook: 'v-1', problem: 'v-2', one: 'v-3', nog: 'v-4' };
   const seq = (key: keyof typeof V, node: React.ReactNode) => {
     const from = t; t += V[key];
-    return <Sequence key={key} from={from} durationInFrames={V[key]}>{node}</Sequence>;
+    const v = VOICE[key];
+    return <Sequence key={key} from={from} durationInFrames={V[key]}>{node}{v ? <Sequence from={6}><Audio src={staticFile(`voice/${v}.mp3`)} /></Sequence> : null}</Sequence>;
   };
   return (
     <AbsoluteFill style={{ background: C.stone100, fontFamily: BODY }}>
-      {seq('hook', <Card lines={[{ t: timeline.question, at: 4, size: 92 }]} />)}
-      {seq('problem', <Card dark lines={[{ t: 'באינטרנט יש מאה תשובות.', at: 4, size: 78 }, { t: 'רובן לא מתאימות לאקלים שלנו.', at: 34, size: 66, color: C.clay400 }]} />)}
-      {seq('one', <Card lines={[{ t: 'כל מה שנאמר בשיעורי O-YAKU', at: 4, size: 74 }, { t: 'במאגר אחד', at: 26, size: 96, color: C.clay600 }]} />)}
+      {seq('hook', <Card lines={[{ t: 'יש לכם שאלות על בונסאי?', at: 4, size: 92 }]} />)}
+      {seq('problem', <Card dark lines={[{ t: 'באינטרנט יש מאה תשובות.', at: 6, size: 78 }, { t: 'רובן לא מתאימות לאקלים שלנו.', at: 88, size: 66, color: C.clay400 }]} />)}
+      {seq('one', <Card lines={[{ t: 'כל מה שנאמר בשיעורי O-YAKU', at: 4, size: 74 }, { t: 'במאגר אחד', at: 112, size: 96, color: C.clay600 }]} />)}
       {seq('typing', <AbsoluteFill><Typing /></AbsoluteFill>)}
       {seq('stages', <AbsoluteFill><Stages /></AbsoluteFill>)}
       {seq('answer', <AbsoluteFill><Answer /></AbsoluteFill>)}
       {seq('sources', <AbsoluteFill><Sources /></AbsoluteFill>)}
       {seq('quick', <AbsoluteFill><Quick /></AbsoluteFill>)}
       {seq('stats', <Stats />)}
-      {seq('nog', <Card dark lines={[{ t: 'בלי ניחושים.', at: 4, size: 96 }, { t: 'בלי המצאות.', at: 22, size: 96 }, { t: 'רק מה שנאמר בשיעורים.', at: 44, size: 72, color: C.clay400 }]} />)}
+      {seq('nog', <Card dark lines={[{ t: 'בלי ניחושים.', at: 4, size: 96 }, { t: 'בלי המצאות.', at: 39, size: 96 }, { t: 'רק מה שנאמר בשיעורים.', at: 80, size: 72, color: C.clay400 }]} />)}
       {seq('logo', <AbsoluteFill style={{ background: C.stone50, alignItems: 'center', justifyContent: 'center', direction: 'rtl', gap: 50 }}><Logo size={150} /><div style={{ fontFamily: DISPLAY, fontSize: 84, color: C.stone900 }}>שאלו את O-YAKU</div><div style={{ fontSize: 52, color: C.clay600, direction: 'ltr' }}>o-yaku.com</div></AbsoluteFill>)}
-      <Audio src={staticFile('music/koto-dance.mp3')} volume={(fr) => interpolate(fr, [0, 15, VERTICAL_FRAMES - 30, VERTICAL_FRAMES], [0, 0.35, 0.35, 0], { extrapolateRight: 'clamp' })} />
-      <div style={{ position: 'absolute', bottom: 40, left: 0, right: 0, textAlign: 'center', fontSize: 26, color: C.stone500, direction: 'rtl', opacity: f > 255 && f < 785 ? 0.9 : 0 }}>סקיצה · תשובות המנוע כפי שנשמרו במאגר</div>
+      <Audio src={staticFile('music/koto-dance.mp3')} volume={(fr) => musicVol(fr)} />
+      <div style={{ position: 'absolute', bottom: 40, left: 0, right: 0, textAlign: 'center', fontSize: 26, color: C.stone500, direction: 'rtl', opacity: f > 405 && f < 935 ? 0.9 : 0 }}>סקיצה · תשובות המנוע כפי שנשמרו במאגר</div>
     </AbsoluteFill>
   );
 }
