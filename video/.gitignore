@@ -12,3 +12,4 @@ public/capture-pages/*.jpg
 # lesson footage for the Facebook clip (patron content), not committed
 public/fb/
 public/capture-mobile/*.jpg
+public/voice-raw/*.wav
