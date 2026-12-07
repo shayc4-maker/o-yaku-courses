@@ -51,9 +51,9 @@ const Hl = ({ b, at, color = C.clay500 }: { b: { x: number; y: number; w: number
 function Typing() {
   const f = useCurrentFrame();
   const L = timeline.question.length;
-  const n = Math.min(L, Math.max(0, Math.floor((f - 12) / 2.6)));
+  const n = Math.min(L, Math.max(0, Math.floor((f - 8) / 1.3)));
   const file = n === 0 ? shots['home-member'].file : shots[`main-type-${String(n).padStart(2, '0')}`].file;
-  return (<><Phone file={file} scroll={ease(f, 0, 12, 0, 90)} /><Caption text="שואלים בשפה חופשית" /></>);
+  return (<><Phone file={file} scroll={ease(f, 0, 8, 0, 90)} /><Caption text="שואלים בשפה חופשית" /></>);
 }
 
 function Stages() {
@@ -66,13 +66,13 @@ function Stages() {
 function Answer() {
   const f = useCurrentFrame();
   const a = shots['main-answer'];
-  return (<><Phone file={a.file} scroll={ease(f, 10, 140, 480, 900)} /><Caption text="תשובה מנוסחת מתוך המקורות עצמם" /></>);
+  return (<><Phone file={a.file} scroll={ease(f, 10, 140, 480, 1250)} /><Caption text="תשובה מנוסחת מתוך המקורות עצמם" /></>);
 }
 
 function Sources() {
   const f = useCurrentFrame();
   const a = shots['main-answer'];
-  return (<><Phone file={a.file} scroll={ease(f, 0, 40, 900, 1130)}><Hl b={a.boxes.source1Link} at={45} /></Phone><Caption text={'לכל משפט: מאיזה שיעור,\nובאיזו דקה'} size={60} /></>);
+  return (<><Phone file={a.file} scroll={ease(f, 0, 40, 1250, 1500)}><Hl b={a.boxes.source1Link} at={45} /></Phone><Caption text={'לכל משפט: מאיזה שיעור,\nובאיזו דקה'} size={60} /></>);
 }
 
 const QF = 105;
@@ -85,7 +85,7 @@ function Quick() {
     <Caption text="ועוד שאלה, ועוד אחת…" size={60} /></>);
 }
 
-export const V = { hook: 75, problem: 100, one: 80, typing: 125, stages: 120, answer: 150, sources: 105, quick: 3 * QF, nog: 105, logo: 105 };
+export const V = { hook: 75, problem: 100, one: 80, typing: 70, stages: 120, answer: 150, sources: 105, quick: 3 * QF, nog: 120, logo: 105 };
 export const VERTICAL_FRAMES = Object.values(V).reduce((a, b) => a + b, 0);
 
 export function Vertical() {
@@ -105,10 +105,10 @@ export function Vertical() {
       {seq('answer', <AbsoluteFill><Answer /></AbsoluteFill>)}
       {seq('sources', <AbsoluteFill><Sources /></AbsoluteFill>)}
       {seq('quick', <AbsoluteFill><Quick /></AbsoluteFill>)}
-      {seq('nog', <Card dark lines={[{ t: 'בלי ניחושים.', at: 4, size: 104 }, { t: 'אם אין מקור, אין תשובה.', at: 30, size: 76, color: C.clay400 }]} />)}
+      {seq('nog', <Card dark lines={[{ t: 'בלי ניחושים.', at: 4, size: 96 }, { t: 'בלי המצאות.', at: 22, size: 96 }, { t: 'רק מה שנאמר בשיעורים.', at: 44, size: 72, color: C.clay400 }]} />)}
       {seq('logo', <AbsoluteFill style={{ background: C.stone50, alignItems: 'center', justifyContent: 'center', direction: 'rtl', gap: 50 }}><Logo size={150} /><div style={{ fontFamily: DISPLAY, fontSize: 84, color: C.stone900 }}>שאלו את O-YAKU</div><div style={{ fontSize: 52, color: C.clay600, direction: 'ltr' }}>o-yaku.com</div></AbsoluteFill>)}
       <Audio src={staticFile('music/koto-dance.mp3')} volume={(fr) => interpolate(fr, [0, 15, VERTICAL_FRAMES - 30, VERTICAL_FRAMES], [0, 0.35, 0.35, 0], { extrapolateRight: 'clamp' })} />
-      <div style={{ position: 'absolute', bottom: 40, left: 0, right: 0, textAlign: 'center', fontSize: 26, color: C.stone500, direction: 'rtl', opacity: f > 255 && f < 955 ? 0.9 : 0 }}>סקיצה · תשובות המנוע מתוך המאגר, מקוצרות</div>
+      <div style={{ position: 'absolute', bottom: 40, left: 0, right: 0, textAlign: 'center', fontSize: 26, color: C.stone500, direction: 'rtl', opacity: f > 255 && f < 925 ? 0.9 : 0 }}>סקיצה · תשובות המנוע כפי שנשמרו במאגר</div>
     </AbsoluteFill>
   );
 }
