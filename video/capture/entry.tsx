@@ -24,7 +24,9 @@ let release: (() => void) | null = null;
 w.__advance = () => { const r = release; release = null; r?.(); };
 const gate = () => new Promise<void>((resolve) => { release = resolve; });
 
-function answerStream(): Response {
+function answerStream(question = ''): Response {
+  const answers = (fixtures as { answers?: Record<string, unknown> }).answers ?? {};
+  const result = answers[question.trim()] ?? fixtures.answer;
   const enc = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -35,7 +37,7 @@ function answerStream(): Response {
       }
       await gate();
       w.__qaState = 'result';
-      controller.enqueue(enc.encode(JSON.stringify({ type: 'result', status: 200, body: fixtures.answer }) + '\n'));
+      controller.enqueue(enc.encode(JSON.stringify({ type: 'result', status: 200, body: result }) + '\n'));
       controller.close();
     },
   });
@@ -67,7 +69,7 @@ globalThis.fetch = async (input, init) => {
       // Same body the server sends for a logged-out, non-juniper question (demo_scope_required).
       return json({ ok: false, error: 'demo_scope_required', message_he: fixtures.blockedMessage }, 403);
     }
-    return answerStream();
+    return answerStream(String(body.question ?? ''));
   }
   // Live public reads (forwarded by server.mjs) when built with CAPTURE_LIVE_READS=1.
   if (LIVE_READS && path.startsWith('/rest/v1/')) return realFetch(url.href, init);

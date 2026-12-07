@@ -590,5 +590,224 @@
     "display_name_he": "ערער"
    }
   ]
- }
+ },
+ "answers": {
+  "מתי אפשר לעשות הברכת אוויר לנשירים?": {
+   "ok": true,
+   "query": "מתי אפשר לעשות הברכת אוויר לנשירים?",
+   "insufficient": false,
+   "answer_he": "העיתוי המועדף בעצים נשירים הוא מוקדם בעונה – בסוף החורף, בשלב ניפוח הניצנים או לפניו, כדי לתעל את האנרגיה ולהבטיח מערכת שורשים היקפית מלאה (360 מעלות). [1][2][3] חלון הזמן הכללי מתמשך מניפוח הניצנים ועד מאי או תחילת יוני; הברכות בקיץ (יוני–אוגוסט) אינן מגיבות היטב ומניבות לרוב שורש בודד בלבד או נכשלות. [4][3]\n\nקיימת עמדה שונה לפיה ביצוע הברכה לפני לבלוב עלול להשאיר את הניצנים סגורים ולא להצליח, ולכן עדיף לבצע את הפעולה לאחר הלבלוב ועם תחילת הצמיחה הפעילה כשהעץ חיוני. [5]\n\nביצוע הברכת אוויר בעצים נשירים מתבסס בעיקרו על פעולת חיגור: חתך רוחבי (רדיאלי) בודד מספק תוצאות מצוינות, ואין הכרח להוסיף עליו חריצים אורכיים. [6]",
+   "sources": [
+    {
+     "index": 1,
+     "segment_key": "ck-751c3aa8dadd-0009",
+     "lesson_key": "l8ef9fb02a7",
+     "lesson_title_he": "שאלות ותשובות פברואר 2026",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/shlvt-vtshvbvt-151297614",
+     "title_he": "",
+     "excerpt_he": "עונה זו מתאימה גם לתחילת ביצוע הברכות אוויר. בנשירים יש לבצע את ההברכה בשלב ניפוח הניצנים.",
+     "content_he": "עונה זו מתאימה גם לתחילת ביצוע הברכות אוויר. בנשירים יש לבצע את ההברכה בשלב ניפוח הניצנים.",
+     "time_label_he": "00:04:51.900–00:05:23.100",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    },
+    {
+     "index": 2,
+     "segment_key": "ck-c0563fa1e466-0055",
+     "lesson_key": "l482ef371b7",
+     "lesson_title_he": "לייב הברכות אוויר 2025",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/lyyb-hbrkvt-vvyr-122276507",
+     "title_he": "",
+     "excerpt_he": "הבנת הביולוגיה של העץ, התאמת העיתוי והקפדה על דיוק טכני מונעות תמותה של ענפים וכישלון בהשרשה.",
+     "content_he": "הבנת הביולוגיה של העץ, התאמת העיתוי והקפדה על דיוק טכני מונעות תמותה של ענפים וכישלון בהשרשה.",
+     "time_label_he": "01:00:16.260–01:01:31.560",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    },
+    {
+     "index": 3,
+     "segment_key": "ck-c0563fa1e466-0053",
+     "lesson_key": "l482ef371b7",
+     "lesson_title_he": "לייב הברכות אוויר 2025",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/lyyb-hbrkvt-vvyr-122276507",
+     "title_he": "",
+     "excerpt_he": "עיתוי ביצוע ההברכה קובע במידה רבה את הרדיאליות ואת מידת האחידות של מערכת השורשים. בעצים נשירים מומלץ לבצע את הפעולה מוקדם מאוד בעונה.",
+     "content_he": "עיתוי ביצוע ההברכה קובע במידה רבה את הרדיאליות ואת מידת האחידות של מערכת השורשים. בעצים נשירים מומלץ לבצע את הפעולה מוקדם מאוד בעונה.",
+     "time_label_he": "00:58:36.640–01:00:14.740",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    },
+    {
+     "index": 4,
+     "segment_key": "ck-5115a9c41005-0022",
+     "lesson_key": "l73fc1c7398",
+     "lesson_title_he": "שאלות ותשובות דצמבר 2025",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/shlvt-vtshvbvt-146829748",
+     "title_he": "",
+     "excerpt_he": "הברכת אוויר דורשת עיתוי שונה לחלוטין ויש להמתין עבורה לתחילת העונה. הזמן המיטבי להעמדת הברכה הוא שלב ניפוח הניצנים.",
+     "content_he": "הברכת אוויר דורשת עיתוי שונה לחלוטין ויש להמתין עבורה לתחילת העונה. הזמן המיטבי להעמדת הברכה הוא שלב ניפוח הניצנים.",
+     "time_label_he": "00:22:26.360–00:23:40.020",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    },
+    {
+     "index": 5,
+     "segment_key": "ck-5dae2a04f150-0019",
+     "lesson_key": "lb47b39973f",
+     "lesson_title_he": "שאלות ותשובות אפריל 2026",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/shlvt-vtshvbvt-157071878",
+     "title_he": "",
+     "excerpt_he": "בהברכות אוויר, ביצוע ההברכה לפני לבלוב עלול לא להצליח ולהשאיר את הניצנים סגורים.",
+     "content_he": "בהברכות אוויר, ביצוע ההברכה לפני לבלוב עלול לא להצליח ולהשאיר את הניצנים סגורים.",
+     "time_label_he": "00:19:42.620–00:20:13.980",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    },
+    {
+     "index": 6,
+     "segment_key": "ck-c0563fa1e466-0068",
+     "lesson_key": "l482ef371b7",
+     "lesson_title_he": "לייב הברכות אוויר 2025",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/lyyb-hbrkvt-vvyr-122276507",
+     "title_he": "",
+     "excerpt_he": "חתך רוחבי (רדיאלי) בודד מספק תוצאות מצוינות, ואין הכרח להוסיף עליו חריצים אורכיים.",
+     "content_he": "חתך רוחבי (רדיאלי) בודד מספק תוצאות מצוינות, ואין הכרח להוסיף עליו חריצים אורכיים.",
+     "time_label_he": "01:13:37.440–01:14:40.720",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    }
+   ],
+   "_origin": "engine.question_inbox (real engine output, trimmed for the sketch)"
+  },
+  "מתי מעתיקים אולמוס?": {
+   "ok": true,
+   "query": "מתי מעתיקים אולמוס?",
+   "insufficient": false,
+   "answer_he": "המועד המדויק והאידיאלי להעתקה ולעבודת שורשים באולמוס הוא בסוף החורף ולקראת האביב, בעת התנפחות הניצנים ועד לתחילת הלבלוב, לפני שהעץ התעורר לגמרי ולבלב. [1] חלון הזמן של התנפחות הניצנים נמשך בדרך כלל כשבוע עד שבועיים, ותלוי בהתקדמות העונה ובמזג האוויר.\n\nבעצים מהירי צימוח כגון אולמוסים מומלץ להעתיק כמעט מדי שנה, בפרט בפיתוח חומרי גלם כדי למנוע השתלטות של שורשים עבים יחידים ואובדן מבנה הניבארי.",
+   "sources": [
+    {
+     "index": 1,
+     "segment_key": "ck-fe5a1d42b91c-0023",
+     "lesson_key": "ld47e3511b3",
+     "lesson_title_he": "הכנת חומרי גלם רחבי עלים אפריל 2026",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/hknt-khvmry-glm-155691062",
+     "title_he": "",
+     "excerpt_he": "העיקרון בעצי זלקובה זהה לזה שבאולמוסים. התזמון הנכון לעבודת שורשים הוא בעת התנפחות הניצנים.",
+     "content_he": "העיקרון בעצי זלקובה זהה לזה שבאולמוסים. התזמון הנכון לעבודת שורשים הוא בעת התנפחות הניצנים.",
+     "time_label_he": "00:20:06.380–00:20:52.420",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    }
+   ],
+   "_origin": "engine.question_inbox (real engine output, trimmed for the sketch)"
+  },
+  "איך בונים צמרת בערער?": {
+   "ok": true,
+   "query": "איך בונים צמרת בערער?",
+   "insufficient": false,
+   "answer_he": "בניית צמרת בערער מתחילה בבחירת קו שלד מוביל, לרוב מענף יחיד, המכוון במרחב בתנועת U הפוכה. תנועה זו מביאה את סוף הענף לשמש כקצה הענף הראשון, כאשר הצימוח לאורך הפיתול משמש תשתית לענפי המשך ולצמרת ומעודד צימוח לכל הכיוונים. [1][2]\n\nבשלב העיצוב מכוונים את ענפי הצמרת לכל הכיוונים — לצדדים, לאחור ולמעלה — תוך החזרת העלווה קדימה לכיוון החזית וקירובה לצופה. [3]",
+   "sources": [
+    {
+     "index": 1,
+     "segment_key": "ck-1f38bcb99b00-0030",
+     "lesson_key": "l619a902c1a",
+     "lesson_title_he": "שיעור ערערים סתיו 2024",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/u36592485/posts/shy-vr-styv-r-116555652?collection=1269702",
+     "title_he": "",
+     "excerpt_he": "בעת עיצוב והגדת קו גזע, על ידי ענף אחד, סוף הענף הופך לקצה הענף הראשון בעיצוב.",
+     "content_he": "בעת עיצוב והגדת קו גזע, על ידי ענף אחד, סוף הענף הופך לקצה הענף הראשון בעיצוב.",
+     "time_label_he": "1:12:03–1:20:18",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    },
+    {
+     "index": 2,
+     "segment_key": "ck-80e7c513b1c3-0046",
+     "lesson_key": "lf48989aea5",
+     "lesson_title_he": "מעקב ערער נובמבר 2025",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/m-qb-shnh-shnyh-144143980",
+     "title_he": "",
+     "excerpt_he": "הענף מובל בכיוון מסוים ומוחזר חזרה בתנועת U.",
+     "content_he": "הענף מובל בכיוון מסוים ומוחזר חזרה בתנועת U.",
+     "time_label_he": "00:54:30.000–00:55:32.640",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    },
+    {
+     "index": 3,
+     "segment_key": "ck-2f9bd7df115e-0018",
+     "lesson_key": "ld689fbf1e5",
+     "lesson_title_he": "עיצוב ערער ירון 2025",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/ytsvb-rshvny-l-r-122038987",
+     "title_he": "",
+     "excerpt_he": "בבניית צמרת מכוונים ענפים לכל הכיוונים — לצדדים, לאחור ולמעלה.",
+     "content_he": "בבניית צמרת מכוונים ענפים לכל הכיוונים — לצדדים, לאחור ולמעלה.",
+     "time_label_he": "00:11:58.020–00:13:05.780",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    }
+   ],
+   "_origin": "engine.question_inbox (real engine output, trimmed for the sketch)"
+  },
+  "איך גוזמים אורן?": {
+   "ok": true,
+   "query": "איך גוזמים אורן?",
+   "insufficient": false,
+   "answer_he": "באורנים, מקירי (Mekiri) הוא גיזום של צימוח האביב שמטרתו יצירת רמיפיקציה (הסתעפות), צמצום מרחקי הניצנים ובניית כריות נוף (pads) צפופות, והוא מיועד לעצים שנמצאים בשלב בניית המבנה לאחר שכבר יש גזע ועיצוב ענפים ראשוני. [1] פעולה זו אינה מתבצעת בשלב פיתוח הגזע, אלא רק כאשר נדרש פיצול ענפים או קיצור מפרקים. [2]",
+   "sources": [
+    {
+     "index": 1,
+     "segment_key": "ck-806295d68608-0013",
+     "lesson_key": "l2d9cff6059",
+     "lesson_title_he": "לייב מעקב יוני 2026",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/lyyb-m-qb-tsym-163138098",
+     "title_he": "",
+     "excerpt_he": "פעולת מקירי באורנים נועדה לייצר רמיפיקציה.",
+     "content_he": "פעולת מקירי באורנים נועדה לייצר רמיפיקציה.",
+     "time_label_he": "00:14:43.020–00:15:47.100",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    },
+    {
+     "index": 2,
+     "segment_key": "ck-806295d68608-0014",
+     "lesson_key": "l2d9cff6059",
+     "lesson_title_he": "לייב מעקב יוני 2026",
+     "source_kind": "lesson",
+     "patreon_url": "https://www.patreon.com/posts/lyyb-m-qb-tsym-163138098",
+     "title_he": "",
+     "excerpt_he": "בשלב פיתוח הגזע אין טעם או הצדקה לביצוע מקירי.",
+     "content_he": "בשלב פיתוח הגזע אין טעם או הצדקה לביצוע מקירי.",
+     "time_label_he": "00:15:53.540–00:16:43.160",
+     "season_text": null,
+     "action_months": [],
+     "why_he": null
+    }
+   ],
+   "_origin": "engine.question_inbox (real engine output, trimmed for the sketch)"
+  }
+ },
+ "_note_answers": "answers{}: real engine outputs from engine.question_inbox, trimmed for the sketch. Pine and the main question are stand-ins: the engine answered 'מה ההבדל בין גיזום מבני למקירי באורן שחור?' and 'איך מבצעים הברכת אוויר בנשירים', not these exact questions."
 }
