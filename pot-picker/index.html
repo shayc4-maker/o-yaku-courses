@@ -290,7 +290,7 @@ function ctl(key,tg){const d=CD[key],g0=()=>geo();const wrap=h('div',{class:'ctl
  else if(d.k==='sel'){inp=h('select',{onchange:()=>{const o=d.o.find(x=>String(x[0])===inp.value)[0];tg.set(key,o);refresh()}},d.o.map(([v,t])=>h('option',{value:v},t)))}
  else{inp=h('input',{type:'color',style:'grid-column:1/3;width:100%',oninput:()=>{tg.set(key,inp.value);refresh()}})}
  wrap.append(inp);
- return bind(wrap,()=>{const g=g0();if(!g)return;const v=tg.get(key);if(d.k==='rng'){const[a,b]=d.r(g);inp.min=a;inp.max=b;inp.step=d.st||1;inp.value=v;val.textContent=d.f(v,g)}else inp.value=v})}
+ return bind(wrap,()=>{const g=g0();if(!g||(tg===tgA&&!S.A))return;const v=tg.get(key);if(d.k==='rng'){const[a,b]=d.r(g);inp.min=a;inp.max=b;inp.step=d.st||1;inp.value=v;val.textContent=d.f(v,g)}else inp.value=v})}
 const tgA={get:k=>S.A[k],set:(k,v)=>{S.A[k]=v;if(k==='shape'&&v==='png'&&!S.png)$('#pngfile').click()}};
 const tgB={get:k=>S.cmp.val,set:(k,v)=>{S.cmp.val=v}};
 
@@ -344,31 +344,6 @@ function panel1(){const p=h('div',{class:'panel'});
  return p}
 function fixBgInput(p){const i=p.querySelector('input[type=color]');bind(i,()=>{i.value=S.bg})}
 
-function panel2(){const p=h('div',{class:'panel'});
- const list=h('div');PDEF.forEach((d,idx)=>{if(idx===6)list.append(h('div',{class:'eye',style:'margin-top:10px'},'אופציונלי — להשוואה'));
-  const b=h('button',{class:'ptrow',type:'button',onclick:()=>{S.tool='points';S.placing=S.placing===d.k?null:d.k;refresh()}},h('span',{class:'dot',style:`background:${d.c}`}),d.t,h('span',{class:'st'}));
-  bind(b,()=>{const ok=!!S.pts[d.k];b.classList.toggle('done',ok);b.classList.toggle('cur',S.placing===d.k);b.querySelector('.st').textContent=S.placing===d.k?'לחץ על התמונה':ok?'סומן ✓ (אפשר לגרור)':d.req?'חסר':'לא חובה'});list.append(b)});
- p.append(h('div',{class:'card'},h('div',{class:'eye'},'שלב 2 · סימון'),h('h3',{},'סמן נקודות על העץ'),h('p',{class:'muted'},'בחר נקודה ולחץ על התמונה. אפשר לגרור כל סימון כדי לתקן. הגזע התחתון: שני צדי הגזע ממש מעל התפרשות השורשים.'),list,
-  h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>{S.pts={};S.placing='base';refresh()}},'נקה סימונים'))));
- // calibration
- const kind=h('select',{onchange:()=>{S.cal.kind=kind.value;refresh()}},[['height','גובה העץ'],['span','מוטת הנוף'],['trunk','עובי הגזע התחתון']].map(([v,t])=>h('option',{value:v},t)));bind(kind,()=>{kind.value=S.cal.kind});
- p.append(h('div',{class:'card'},h('h3',{},'כיול (אופציונלי)'),h('p',{class:'muted'},'מידה אמיתית אחת מספיקה. בלי כיול מוצגים יחסים בלבד, בלי סנטימטרים.'),
-  h('div',{class:'ctl'},h('label',{},'המידה הידועה'),kind),numField('ערך בס״מ',()=>S.cal.cm,v=>S.cal.cm=v,'למשל 45'),
-  roBox(()=>{const g=geo();if(!g)return'<div class="n">סמן את כל נקודות החובה כדי לראות מידות.</div>';
-   return rl('גובה העץ',g.scale?`${M(g.hPx,g)} ${bd('משוער','warn')}`:`${nf(g.hPx/g.mx*100,0)}% מהממד הגדול`)+rl('מוטת נוף',g.scale?`${M(g.span,g)} ${bd('משוער','warn')}`:`${nf(g.span/g.mx*100,0)}%`)+rl('עובי גזע תחתון',g.scale?`${M(g.th,g)} ${bd('משוער','warn')}`:`${nf(g.th/g.mx*100,0)}%`)+
-   `<div class="n">${g.scale?'המידות מחושבות מצילום חזית ולכן הן מושפעות מזווית ומפרספקטיבה.':'בתמונה: '+nf(g.hPx,0)+'×'+nf(g.span,0)+' פיקסלים (גובה × מוטה). אין כיול, ולכן לא מוצגים סנטימטרים.'}</div>`})));
- // mask
- const tb=(k,t)=>{const b=h('button',{class:'btn sm',type:'button',onclick:()=>{S.tool=S.tool===k?'points':k;refresh()}},t);return bind(b,()=>b.classList.toggle('on',S.tool===k))};
- const sl=(l,min,max,get,set,f)=>{const v=h('span',{class:'val'}),i=h('input',{type:'range',min,max,step:max<=3?.1:1,oninput:()=>{set(+i.value);refresh()}});const d=h('div',{class:'ctl'},h('label',{},l),v,i);return bind(d,()=>{i.value=get();v.textContent=f(get())})};
- p.append(h('div',{class:'card'},h('h3',{},'הסתרת הכלי הישן'),h('p',{class:'muted'},'שכבה הפיכה: הגזע, הנבארי והתמונה המקורית לא נמחקים. צייר על כל הכלי הישן, כולל הצדדים שייחשפו אם הכלי החדש צר יותר.'),
-  h('div',{class:'row'},tb('brush','מברשת'),tb('erase','מחק'),tb('rect','מלבן'),h('button',{class:'btn sm',onclick:undo},'בטל')),
-  h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'btn sm',onclick:fillBelow},'הסתר הכל מתחת למצע'),h('button',{class:'btn sm',onclick:expandMask},'הרחב לפי צבע'),h('button',{class:'btn sm',onclick:()=>maskOp(x=>x.clearRect(0,0,S.W,S.H))},'נקה מסכה')),
-  sl('גודל מברשת',8,120,()=>S.brush,v=>S.brush=v,v=>v+'px'),sl('רגישות “הרחב לפי צבע”',6,50,()=>S.tol,v=>S.tol=v,v=>v),sl('רוחב האזור המוגן סביב הגזע',1,3,()=>S.protW,v=>S.protW=v,v=>nf(v,1)+'× עובי'),sl('הרחבת שוליים',0,60,()=>S.grow,v=>S.grow=v,v=>v+'px'),
-  h('label',{class:'row',style:'font-size:14px'},bind(h('input',{type:'checkbox',onchange:e=>{S.protect=e.target.checked;refresh()}}),function(){}),'הגן על בסיס הגזע והנבארי מפני המסכה'),
-  h('div',{class:'row',style:'margin-top:8px'},bind(h('button',{class:'btn',onclick:()=>{S.showOrig=!S.showOrig;refresh()}},'הצג מקור'),function(){}))));
- return p}
-function fixPanel2(p){const cb=p.querySelector('input[type=checkbox]');bind(cb,()=>{cb.checked=S.protect});const ob=[...p.querySelectorAll('button')].find(b=>b.textContent==='הצג מקור');bind(ob,()=>{ob.classList.toggle('on',S.showOrig);ob.textContent=S.showOrig?'חזור לתצוגה עם מסכה':'הצג מקור'})}
-
 function recoHTML(){const g=geo();if(!g||!S.A)return'';const A=S.A,m=metrics(A,g),G=S.goals;let o='';
  const up=G.type==='upright',inR=A.len>=g.lo-.5&&A.len<=g.hi+.5;
  o+=rl('הממד הגדול',(g.bigger==='height'?'גובה העץ':'מוטת הנוף')+' · '+(g.scale?'כ־'+nf(g.mx*g.scale)+' ס״מ':'100%'));
@@ -408,50 +383,70 @@ function fitHTML(){const f=S.fit,g=geo(),need=[];const miss=(v,t)=>{if(v===''||v
  o+=need.length?`<div class="n"><b>התאמת השורשים נדרשת לבדיקה.</b> חסר: ${need.join(', ')}.</div>`:`<div class="n"><b>כל הנתונים הוזנו.</b> עדיין מדובר בבדיקה ידנית בכלי עצמו ולא באומדן מתמונה.</div>`;
  return o+`<div class="n">תמונת חזית מראה פרופורציות ומיקום. היא לא מוכיחה שהשורשים נכנסים.</div>`}
 
-function panel3(){const p=h('div',{class:'panel'});
- const G=S.goals;
- p.append(h('div',{class:'card'},h('div',{class:'eye'},'שלב 3 · התאמה'),h('h3',{},'כמה שאלות קצרות'),
-  h('div',{class:'muted'},'סוג העץ'),chips([['upright','זקוף רגיל'],['cascade','קסקדה'],['semi','חצי קסקדה']],()=>G.type,v=>G.type=v||'upright'),
-  h('div',{class:'muted',style:'margin-top:8px'},'מטרת הכלי עכשיו'),chips([['growth','גידול'],['transition','מעבר'],['display','תצוגה']],()=>G.purpose,v=>G.purpose=v),
-  h('div',{class:'muted',style:'margin-top:8px'},'מה להבליט בעץ'),chips([['base','בסיס הגזע'],['movement','תנועה'],['branching','הסתעפות'],['bark','קליפה'],['bloom','פריחה']],()=>G.feature,v=>G.feature=v),
-  h('div',{class:'muted',style:'margin-top:8px'},'סוג עלווה'),chips([['conifer','מחטני'],['broad','רחב־עלים'],['seasonal','רחב־עלים עונתי']],()=>G.species,v=>{G.species=v;if(S.A){S.A.finish=v==='conifer'?'unglazed':v?'gloss':S.A.finish}}),
-  h('label',{class:'row',style:'margin-top:8px;font-size:14px'},bind(h('input',{type:'checkbox',onchange:e=>{G.twisted=e.target.checked;refresh()}}),function(){}),'הגזע מפותל'),
-  h('div',{class:'row',style:'margin-top:6px;font-size:14px'},bind(h('label',{class:'row'},bind(h('input',{type:'checkbox',onchange:e=>{G.stand=e.target.checked;refresh()}}),function(){}),'יש מעמד'),function(){}))));
- p.append(h('div',{class:'card vis'},h('div',{class:'eye'},'שיקול א · המלצה חזותית'),h('h3',{},'נקודת פתיחה'),
-  h('div',{class:'row'},h('button',{class:'btn pri sm',onclick:startPoint},'קבע נקודת פתיחה'),h('span',{class:'muted'},'אורך באמצע הטווח, דופן בעובי הגזע')),roBox(recoHTML),roBox(charHTML),
-  h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'btn sm',onclick:()=>applyPreset('strong')},'הצעה: חזק'),h('button',{class:'btn sm',onclick:()=>applyPreset('delicate')},'הצעה: עדין'),h('button',{class:'btn sm',onclick:()=>applyPreset('mixed')},'הצעה: משולב')),
-  h('div',{class:'row',style:'margin-top:6px'},bind(h('button',{class:'btn sm',onclick:()=>{const d=Math.sign(S.pts.mvB.x-S.pts.mvA.x);S.A.dx=d*S.A.len*.1;refresh()}},'בדוק עמדה מחוץ למרכז'),function(){}),
-   bind(h('button',{class:'btn sm',onclick:()=>{S.A.shape='oval';S.A.corner=.7;S.cmp={on:true,prop:'shape',val:'rect'};go(4)}},'גזע מפותל: עגול מול ישר'),function(){})),
-  h('label',{style:'font-size:13px;display:block;margin-top:8px'},'אם חרגת מהיחס, מה אתה בודק?',bind(h('input',{type:'text',placeholder:'למשל: איך נראה כלי ארוך יותר',oninput:e=>S.exc=e.target.value}),function(){}))));
- const d=h('details',{open:true},h('summary',{},'צורה וגודל'),ctl('shape',tgA),
-  bind(h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'העלה כלי שקוף (PNG)'),h('label',{class:'row',style:'font-size:13px'},h('input',{type:'checkbox',checked:true,onchange:e=>{S.A.pngFit=e.target.checked;refresh()}}),'שמור יחס')),function(){}),
-  ctl('len',tgA),ctl('wallPx',tgA),ctl('dx',tgA),ctl('dy',tgA),ctl('corner',tgA),ctl('lip',tgA),ctl('feet',tgA));
- p.append(h('div',{class:'card vis'},d));
- const cdet=h('details',{open:true},h('summary',{},'צבע, מרקם וגימור'),
-  h('div',{class:'muted',style:'margin-top:6px'},'מוקד צבע / עונה'),chips([['bark','קליפה'],['leaf','עלווה'],['autumn','שלכת'],['bloom','פריחה']],()=>G.focus||'',v=>G.focus=v),
-  h('div',{class:'row',style:'margin-top:6px'},h('button',{class:'btn sm',onclick:()=>{S.tool='sample';refresh()}},'דגום צבע מהצילום'),bind(h('span',{class:'dot',style:'width:22px;height:22px'}),function(){})),
-  h('div',{class:'row',style:'margin-top:6px'},bind(h('button',{class:'btn sm',onclick:()=>{S.A.color=tone(S.sampled,0,-.1,-.12,.8);refresh()}},'גוון קרוב'),function(){}),bind(h('button',{class:'btn sm',onclick:()=>{S.A.color=tone(S.sampled,180,0,-.05);refresh()}},'ניגוד'),function(){})),
-  roBox(()=>`<div class="n">${G.species==='conifer'?'מוסכמת פתיחה: חרס לא מזוגג למחטניים. ':G.species?'מוסכמת פתיחה: זיגוג לרחבי־עלים עונתיים. ':''}אפשר לחרוג ממנה.${G.focus?(G.focus==='bark'||G.focus==='leaf'?'':' העונה היא כוונת עיצוב: אם אין צילום שמראה אותה, הצבע אינו תצלום של העץ באותה עונה.'):''}</div>`),
-  ctl('color',tgA),ctl('light',tgA),ctl('finish',tgA),ctl('texture',tgA));
- p.append(h('div',{class:'card vis'},cdet));
- const gd=(k,t)=>h('label',{class:'row',style:'font-size:14px'},bind(h('input',{type:'checkbox',onchange:e=>{S.gd[k]=e.target.checked;refresh()}}),function(){}),t);
- p.append(h('div',{class:'card'},h('h3',{},'קווי עזר'),gd('canopy','קצות הנוף'),gd('pot','קצות הכלי'),gd('base','בסיס הגזע וקו המצע'),h('div',{class:'muted'},'אפשר לגרור את הכלי גם ישירות על התמונה.')));
- p.append(h('div',{class:'card fit'},h('div',{class:'eye'},'שיקול ב · בדיקת התאמת גידול (נפרד מההמלצה החזותית)'),h('h3',{},'שורשים וכלי בפועל'),
-  h('div',{class:'muted'},'כולם אופציונליים. הכלי מציג רק מה שהזנת.'),
-  ...[['rbW','רוחב גוש שורשים (ס״מ)'],['rbD','עומק גוש שורשים (ס״מ)'],['inL','אורך פנימי של הכלי (ס״מ)'],['inFB','מלפנים לאחור, פנימי (ס״מ)'],['inD','עומק פנימי (ס״מ)'],['open','פתח הכלי (ס״מ)']].map(([k,l])=>numField(l,()=>S.fit[k],v=>S.fit[k]=v)),
-  h('div',{class:'ctl'},h('label',{},'זווית שתילה'),(()=>{const s=h('select',{onchange:()=>{S.fit.angle=s.value;refresh()}},[['','—'],['upright','זקוף'],['slant','נטוי']].map(([v,t])=>h('option',{value:v},t)));return bind(s,()=>{s.value=S.fit.angle})})()),
-  h('div',{class:'ctl'},h('label',{},'תנאי השקיה'),(()=>{const s=h('select',{onchange:()=>{S.fit.water=s.value;refresh()}},[['','—'],['often','תכופה'],['regular','רגילה'],['rare','נדירה']].map(([v,t])=>h('option',{value:v},t)));return bind(s,()=>{s.value=S.fit.water})})()),
-  ...[['anchor','יש עיגון (חוטים/חורים)'],['drain','יש ניקוז']].map(([k,t])=>h('label',{class:'row',style:'font-size:14px'},bind(h('input',{type:'checkbox',onchange:e=>{S.fit[k]=e.target.checked;refresh()}}),function(){}),t)),
-  roBox(fitHTML)));
+const HINTS={base:'לחץ על התמונה במקום שבו הגזע פוגש את פני המצע',apex:'לחץ על הקודקוד של העץ',left:'לחץ על קצה הנוף השמאלי',right:'לחץ על קצה הנוף הימני',trunkL:'לחץ על צד שמאל של הגזע התחתון, ממש מעל השורשים',trunkR:'לחץ על צד ימין של הגזע התחתון, ממש מעל השורשים',mvA:'לחץ על תחילת החץ (בבסיס התנועה)',mvB:'לחץ על כיוון התנועה (קצה החץ)',branch:'לחץ על קצה הענף הנמוך'};
+function chk(label,get,set){const i=h('input',{type:'checkbox',onchange:e=>{set(e.target.checked);refresh()}});const l=h('label',{class:'row',style:'font-size:14px'},i,label);return bind(l,()=>{i.checked=!!get()})}
+function autoHide(){const g=geo();if(!g){alert('סמן קודם את נקודות החובה');return}maskOp(x=>{x.fillStyle='#f00';x.fillRect(0,g.by,S.W,S.H-g.by)});expandMask()}
+function ptRow(d){const b=h('button',{class:'ptrow',type:'button',onclick:()=>{S.tool='points';S.placing=S.placing===d.k?null:d.k;refresh()}},h('span',{class:'dot',style:`background:${d.c}`}),d.t,h('span',{class:'st'}));
+ return bind(b,()=>{const ok=!!S.pts[d.k];b.classList.toggle('done',ok);b.classList.toggle('cur',S.placing===d.k);b.querySelector('.st').textContent=S.placing===d.k?'לחץ על התמונה':ok?'✓':d.req?'חסר':''})}
+function panel2(){const p=h('div',{class:'panel'});
+ p.append(h('div',{class:'card'},h('div',{class:'eye'},'שלב 2 · סימון'),h('h3',{},'סמן נקודות על העץ'),
+  roBox(()=>{const d=PDEF.find(x=>x.k===S.placing);return d?`<div class="n" style="font-size:15px;color:var(--clay-700)"><b>עכשיו:</b> ${HINTS[d.k]}</div>`:has(REQ)?'<div class="n">כל הנקודות סומנו. אפשר לגרור כל סימון לתיקון, או להמשיך לשלב 3.</div>':'<div class="n">בחר נקודה מהרשימה ולחץ על התמונה.</div>'}),
+  h('div',{style:'margin-top:8px'},PDEF.filter(d=>d.req).map(ptRow)),
+  h('details',{},h('summary',{},'הוסף חץ תנועה / ענף נמוך (לא חובה)'),h('div',{style:'margin-top:8px'},PDEF.filter(d=>!d.req).map(ptRow))),
+  h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'btn sm',onclick:()=>{S.pts={};S.placing='base';refresh()}},'נקה סימונים'))));
+ p.append(h('div',{class:'card'},h('h3',{},'מידה אמיתית (לא חובה)'),numField('גובה העץ בס״מ',()=>S.cal.cm,v=>{S.cal.kind='height';S.cal.cm=v},'למשל 45'),
+  roBox(()=>{const g=geo();if(!g)return'';return g.scale?`<div class="n">המידות יוצגו בס״מ ${bd('משוער','warn')}: צילום חזית מושפע מזווית ומפרספקטיבה.</div>`:'<div class="n">בלי מידה: יוצגו יחסים בלבד, בלי סנטימטרים.</div>'})));
+ const tb=(k,t)=>{const b=h('button',{class:'btn sm',type:'button',onclick:()=>{S.tool=S.tool===k?'points':k;refresh()}},t);return bind(b,()=>b.classList.toggle('on',S.tool===k))};
+ const sl=(l,min,max,get,set,f)=>{const v=h('span',{class:'val'}),i=h('input',{type:'range',min,max,oninput:()=>{set(+i.value);refresh()}});const d=h('div',{class:'ctl'},h('label',{},l),v,i);return bind(d,()=>{i.value=get();v.textContent=f(get())})};
+ const ob=h('button',{class:'btn',onclick:()=>{S.showOrig=!S.showOrig;refresh()}});bind(ob,()=>{ob.classList.toggle('on',S.showOrig);ob.textContent=S.showOrig?'חזור לתצוגה עם המסכה':'הצג מקור'});
+ p.append(h('div',{class:'card'},h('h3',{},'הסתרת הכלי הישן'),h('p',{class:'muted'},'הגזע והתמונה המקורית לא נמחקים: זו שכבה שאפשר לבטל.'),
+  h('div',{class:'row'},h('button',{class:'btn pri',onclick:autoHide},'הסתר את הכלי הישן'),ob),
+  h('details',{},h('summary',{},'תיקון המסכה'),h('div',{style:'margin-top:8px'},
+   h('div',{class:'row'},tb('brush','מברשת (מוסיף)'),tb('erase','מחק'),tb('rect','מלבן'),h('button',{class:'btn sm',onclick:undo},'בטל'),h('button',{class:'btn sm',onclick:()=>maskOp(x=>x.clearRect(0,0,S.W,S.H))},'נקה')),
+   sl('גודל מברשת',8,120,()=>S.brush,v=>S.brush=v,v=>v+'px'),sl('שוליים נוספים סביב המסכה',0,60,()=>S.grow,v=>S.grow=v,v=>v+'px'),
+   chk('הגן על בסיס הגזע והנבארי',()=>S.protect,v=>S.protect=v)))));
  return p}
-function fixPanel3(p){ // checkboxes bound in order
- const cbs=[...p.querySelectorAll('input[type=checkbox]')];const getters=[()=>S.goals.twisted,()=>S.goals.stand,()=>S.A?S.A.pngFit:true,()=>S.gd.canopy,()=>S.gd.pot,()=>S.gd.base,()=>S.fit.anchor,()=>S.fit.drain];
- cbs.forEach((c,i)=>{if(getters[i])bind(c,()=>{c.checked=!!getters[i]()})});
- const stand=h('div');const sc=numField('גובה המעמד (ס״מ, דורש כיול)',()=>S.goals.standCm,v=>S.goals.standCm=v);const holder=cbs[1].closest('.row');holder.parentElement.after(bind(h('div',{}, sc),()=>{}));
- const txt=p.querySelector('input[type=text]');bind(txt,()=>{if(document.activeElement!==txt)txt.value=S.exc});
- const dots=p.querySelectorAll('.dot');const sd=dots[dots.length-1];bind(sd,()=>{sd.style.background=S.sampled||'transparent'});
- const btns=[...p.querySelectorAll('button')];const need=(t,f)=>{const b=btns.find(x=>x.textContent===t);bind(b,()=>{b.disabled=f()})};
- need('גוון קרוב',()=>!S.sampled);need('ניגוד',()=>!S.sampled);need('בדוק עמדה מחוץ למרכז',()=>!(S.pts.mvA&&S.pts.mvB));need('גזע מפותל: עגול מול ישר',()=>!S.goals.twisted)}
+function compactReco(){const g=geo();if(!g||!S.A)return'';const A=S.A,m=metrics(A,g),up=S.goals.type==='upright',inR=A.len>=g.lo-.5&&A.len<=g.hi+.5;
+ const rng=g.scale?`${nf(g.lo*g.scale,0)}–${nf(g.hi*g.scale,0)} ס״מ`:'⅔–¾ מהממד הגדול';
+ return rl('אורך חזית',`${M(A.len,g)} · ${nf(m.lenR*100,0)}% `+(up?(inR?bd('בטווח','ok'):bd(A.len<g.lo?'קצר מהטווח':'ארוך מהטווח','warn')):bd('התאמה ידנית','info')))+`<div class="n">טווח פתיחה לעץ זקוף: ${rng} · דופן ${nf(m.wallR,1)}× עובי הגזע · הגזע ${nf(m.frac*100,0)}% משמאל${A.dy<0?' · <span class="warn">השפה מסתירה את בסיס הגזע</span>':''}</div>`}
+function fitStatus(){const f=S.fit;const any=['rbW','rbD','inL','inFB','inD','open'].some(k=>f[k]!=='');return `<div class="n" style="font-size:14px"><b>התאמת השורשים נדרשת לבדיקה.</b> ${any?'':'תמונת חזית לא מראה אם השורשים נכנסים. '}בדוק גוש שורשים, מידות פנימיות, פתח, זווית שתילה, עיגון, ניקוז והשקיה.</div>`}
+function panel3(){const p=h('div',{class:'panel'}),G=S.goals;
+ const stand=h('div',{},chk('יש מעמד',()=>G.stand,v=>G.stand=v),numField('גובה המעמד (ס״מ, דורש מידה אמיתית)',()=>G.standCm,v=>G.standCm=v));bind(stand,()=>{stand.hidden=G.type==='upright'});
+ p.append(h('div',{class:'card'},h('div',{class:'eye'},'שלב 3 · התאמה'),h('h3',{},'שתי שאלות'),
+  h('div',{class:'muted'},'מטרת הכלי עכשיו'),chips([['growth','גידול'],['transition','מעבר'],['display','תצוגה']],()=>G.purpose,v=>G.purpose=v),
+  h('div',{class:'muted',style:'margin-top:8px'},'מה להבליט בעץ'),chips([['base','בסיס הגזע'],['movement','תנועה'],['branching','הסתעפות'],['bark','קליפה'],['bloom','פריחה']],()=>G.feature,v=>G.feature=v),
+  h('details',{},h('summary',{},'עץ לא זקוף רגיל / פרטים נוספים'),h('div',{style:'margin-top:8px'},
+   h('div',{class:'muted'},'סוג העץ'),chips([['upright','זקוף רגיל'],['cascade','קסקדה'],['semi','חצי קסקדה']],()=>G.type,v=>G.type=v||'upright'),
+   h('div',{class:'muted',style:'margin-top:8px'},'סוג עלווה'),chips([['conifer','מחטני'],['broad','רחב־עלים'],['seasonal','רחב־עלים עונתי']],()=>G.species,v=>{G.species=v;if(S.A)S.A.finish=v==='conifer'?'unglazed':v?'gloss':S.A.finish}),
+   chk('הגזע מפותל',()=>G.twisted,v=>G.twisted=v),stand))));
+ const exc=h('input',{type:'text',placeholder:'אם חרגת מהיחס: מה אתה בודק?',oninput:e=>S.exc=e.target.value});bind(exc,()=>{if(document.activeElement!==exc)exc.value=S.exc});
+ const bt=(t,f,dis)=>{const b=h('button',{class:'btn sm',onclick:f},t);if(dis)bind(b,()=>{b.disabled=dis()});return b};
+ p.append(h('div',{class:'card vis'},h('div',{class:'eye'},'שיקול א · המלצה חזותית'),roBox(compactReco),
+  h('div',{class:'row',style:'margin-top:8px'},h('button',{class:'btn pri sm',onclick:startPoint},'קבע נקודת פתיחה'),h('span',{class:'muted'},'אורך באמצע הטווח, דופן בעובי הגזע')),
+  h('details',{},h('summary',{},'למה? פירוט'),roBox(recoHTML)),
+  h('details',{},h('summary',{},'הצעות עיצוב לפי אופי העץ'),roBox(charHTML),
+   h('div',{class:'row',style:'margin-top:8px'},bt('מסיבי',()=>applyPreset('strong')),bt('עדין',()=>applyPreset('delicate')),bt('משולב',()=>applyPreset('mixed'))),
+   h('div',{class:'row',style:'margin-top:6px'},bt('בדוק עמדה מחוץ למרכז',()=>{const d=Math.sign(S.pts.mvB.x-S.pts.mvA.x);S.A.dx=d*S.A.len*.1;refresh()},()=>!(S.pts.mvA&&S.pts.mvB)),
+    bt('גזע מפותל: עגול מול ישר',()=>{S.A.shape='oval';S.A.corner=.7;S.cmp={on:true,prop:'shape',val:'rect'};go(4)},()=>!G.twisted)),
+   h('div',{style:'margin-top:8px'},exc))));
+ const dot=h('span',{class:'dot',style:'width:22px;height:22px'});bind(dot,()=>{dot.style.background=S.sampled||'transparent'});
+ const adv=h('details',{},h('summary',{},'עיצוב מתקדם: צבע, גימור, שפה ורגליים'),h('div',{style:'margin-top:4px'},
+  ctl('dy',tgA),ctl('corner',tgA),ctl('lip',tgA),ctl('feet',tgA),
+  h('div',{class:'muted',style:'margin-top:8px'},'מוקד צבע / עונה'),chips([['bark','קליפה'],['leaf','עלווה'],['autumn','שלכת'],['bloom','פריחה']],()=>G.focus||'',v=>G.focus=v),
+  h('div',{class:'row',style:'margin-top:6px'},h('button',{class:'btn sm',onclick:()=>{S.tool='sample';refresh()}},'דגום צבע מהצילום'),dot,bt('גוון קרוב',()=>{S.A.color=tone(S.sampled,0,-.1,-.12,.8);refresh()},()=>!S.sampled),bt('ניגוד',()=>{S.A.color=tone(S.sampled,180,0,-.05);refresh()},()=>!S.sampled)),
+  roBox(()=>`<div class="n">${G.species==='conifer'?'מוסכמת פתיחה: חרס לא מזוגג למחטניים. ':G.species?'מוסכמת פתיחה: זיגוג לרחבי־עלים עונתיים. ':''}אפשר לחרוג ממנה.${G.focus&&G.focus!=='bark'&&G.focus!=='leaf'?' העונה היא כוונת עיצוב: בלי צילום שמראה אותה, הצבע אינו תצלום של העץ באותה עונה.':''}</div>`),
+  ctl('color',tgA),ctl('light',tgA),ctl('finish',tgA),ctl('texture',tgA),
+  h('div',{class:'muted',style:'margin-top:8px'},'קווי עזר'),chk('קצות הנוף',()=>S.gd.canopy,v=>S.gd.canopy=v),chk('קצות הכלי',()=>S.gd.pot,v=>S.gd.pot=v),chk('בסיס הגזע וקו המצע',()=>S.gd.base,v=>S.gd.base=v)));
+ const pngRow=h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'העלה כלי שקוף (PNG)'),chk('שמור יחס',()=>S.A&&S.A.pngFit,v=>S.A.pngFit=v));bind(pngRow,()=>{pngRow.hidden=!(S.A&&S.A.shape==='png')});
+ p.append(h('div',{class:'card vis'},h('h3',{},'הכלי'),ctl('shape',tgA),pngRow,ctl('len',tgA),ctl('wallPx',tgA),ctl('dx',tgA),
+  chk('הצג קווי עזר',()=>S.gd.canopy&&S.gd.pot&&S.gd.base,v=>{S.gd.canopy=S.gd.pot=S.gd.base=v}),h('div',{class:'muted'},'אפשר גם לגרור את הכלי ישירות על התמונה.'),adv));
+ p.append(h('div',{class:'card fit'},h('div',{class:'eye'},'שיקול ב · התאמת גידול (נפרד מההמלצה החזותית)'),roBox(fitStatus),
+  h('details',{},h('summary',{},'הזן מידות (לא חובה)'),h('div',{style:'margin-top:6px'},
+   ...[['rbW','רוחב גוש שורשים (ס״מ)'],['rbD','עומק גוש שורשים (ס״מ)'],['inL','אורך פנימי של הכלי (ס״מ)'],['inFB','מלפנים לאחור, פנימי (ס״מ)'],['inD','עומק פנימי (ס״מ)'],['open','פתח הכלי (ס״מ)']].map(([k,l])=>numField(l,()=>S.fit[k],v=>S.fit[k]=v)),
+   (()=>{const s=h('select',{onchange:()=>{S.fit.angle=s.value;refresh()}},[['','זווית שתילה —'],['upright','זקוף'],['slant','נטוי']].map(([v,t])=>h('option',{value:v},t)));return bind(s,()=>{s.value=S.fit.angle})})(),
+   (()=>{const s=h('select',{style:'margin-top:6px',onchange:()=>{S.fit.water=s.value;refresh()}},[['','תנאי השקיה —'],['often','תכופה'],['regular','רגילה'],['rare','נדירה']].map(([v,t])=>h('option',{value:v},t)));return bind(s,()=>{s.value=S.fit.water})})(),
+   chk('יש עיגון (חוטים/חורים)',()=>S.fit.anchor,v=>S.fit.anchor=v),chk('יש ניקוז',()=>S.fit.drain,v=>S.fit.drain=v),roBox(fitHTML)))));
+ return p}
 
 /* ============ COMPARE ============ */
 function buildCompare(){const A=S.A,g=geo();if(!A||!g)return;if(!S.cmp.on){S.cmp={on:true,prop:'wallPx',val:A.wallPx}}
@@ -513,7 +508,7 @@ function copyPack(){const t=buildPack(),box=$('#modalBox');box.innerHTML='';cons
 /* ============ INIT ============ */
 function init(){
  const nav=$('#steps');STEPS.forEach((t,i)=>nav.append(h('button',{class:'stepbtn',onclick:()=>go(i+1)},h('i',{},i+1),t)));
- const side=$('#side');const p1=panel1(),p2=panel2(),p3=panel3(),p4=panel4();fixBgInput(p1);fixPanel2(p2);fixPanel3(p3);fixPanel4(p4);[p1,p2,p3,p4].forEach(p=>side.append(p));
+ const side=$('#side');const p1=panel1(),p2=panel2(),p3=panel3(),p4=panel4();fixBgInput(p1);fixPanel4(p4);[p1,p2,p3,p4].forEach(p=>side.append(p));
  $('#file').addEventListener('change',e=>loadFile(e.target.files[0]));
  $('#pngfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{S.png=i;S.A.shape='png';refresh()};i.src=u});
  $('#demoBtn').onclick=$('#demoBtn2').onclick=loadDemo;
