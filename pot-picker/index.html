@@ -185,7 +185,7 @@ function stage(){const px=Math.round(.18*S.W),pb=Math.round(.2*S.H);return{x0:-p
 function potBox(p,g){const cx=g.cx+p.dx,top=g.by+p.dy,w=p.len;let h=p.wallPx;const png=p.shape==='png'&&S.png;if(png&&p.pngFit)h=w*S.png.height/S.png.width;const fh=png?0:(p.feet?h*(p.feet===1?.18:.38):0);return{x:cx-w/2,top,w,h,cx,fh,bottom:top+h+fh}}
 function metrics(p,g){const b=potBox(p,g);return{b,gapL:g.cx-b.x,gapR:b.x+b.w-g.cx,frac:(g.cx-b.x)/b.w,overL:b.x-g.left,overR:g.right-(b.x+b.w),lenR:p.len/g.mx,wallR:b.h/g.th}}
 const altB=()=>S.A&&S.cmp.on?Object.assign({},S.A,{[S.cmp.prop]:S.cmp.val}):null;
-function newPot(g){const len=(g.lo+g.hi)/2;return{shape:'rect',len,wallPx:g.wallRec,dx:0,dy:0,corner:.15,lip:1,feet:0,tex:'',texScale:1,color:'#8a5a44',light:0,finish:'matte',texture:'smooth',pngFit:true}}
+function newPot(g){const len=(g.lo+g.hi)/2;return{shape:'rect',len,wallPx:g.wallRec,dx:0,dy:0,corner:.15,lip:1,feet:0,tex:'',texScale:1,color:'#8a5a44',light:0,finish:'matte',texture:'smooth',pngFit:true,tilt:.35}}
 
 /* ============ IMAGE ============ */
 function autoBg(c){const x=c.getContext('2d'),w=c.width,h=c.height;let r=0,g=0,b=0,n=0;const add=(px,py)=>{const d=x.getImageData(px,py,1,1).data;r+=d[0];g+=d[1];b+=d[2];n++};
@@ -224,11 +224,15 @@ let noiseC=null;
 function noise(){if(noiseC)return noiseC;const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),d=x.createImageData(96,96),R=rngf(3);
  for(let i=0;i<d.data.length;i+=4){const v=170+R()*85;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return noiseC=c}
 function bodyPath(ctx,p,b){const{x,top,w,h}=b,y2=top+h;let rr;
+ if(p.shape==='mokko'){const c=Math.min(h*.42,w*.12)*(.45+.75*p.corner),PI=Math.PI;ctx.beginPath();ctx.moveTo(x+c,top);ctx.lineTo(x+w-c,top);ctx.arc(x+w,top,c,PI,PI/2,true);ctx.lineTo(x+w,y2-c);ctx.arc(x+w,y2,c,-PI/2,PI,true);ctx.lineTo(x+c,y2);ctx.arc(x,y2,c,0,-PI/2,true);ctx.lineTo(x,top+c);ctx.arc(x,top,c,PI/2,0,true);ctx.closePath();return}
  if(p.shape==='rect')rr=p.corner*Math.min(h*.9,w/2);else if(p.shape==='oval')rr=(.45+.55*p.corner)*Math.min(h,w/2);else rr=Math.min(h,w/2)*(.8+.2*p.corner);
  const tp=p.shape==='rect'?Math.min(rr,h*.2)*.5:0,ins=p.shape==='rect'?w*.015:0;
  ctx.beginPath();ctx.moveTo(x+tp,top);ctx.lineTo(x+w-tp,top);ctx.quadraticCurveTo(x+w,top,x+w,top+tp);ctx.lineTo(x+w-ins,y2-rr);ctx.arcTo(x+w-ins,y2,x+w-ins-rr,y2,rr);
  ctx.lineTo(x+ins+rr,y2);ctx.arcTo(x+ins,y2,x+ins,y2-rr,rr);ctx.lineTo(x,top+tp);ctx.quadraticCurveTo(x,top,x+tp,top);ctx.closePath()}
-function drawPot(ctx,p,g){const b=potBox(p,g),u=Math.max(.7,b.w/260);ctx.save();
+function drawTilt(ctx,p,g,b){const k=clamp(ctx.getTransform().a||1,.5,4),e=Math.min(b.h*.3*p.tilt,b.w*.08),px=b.w*.04+4,off=document.createElement('canvas'),oh=b.h+b.fh+8;off.width=Math.ceil((b.w+2*px)*k);off.height=Math.ceil(oh*k);
+ const oc=off.getContext('2d');oc.scale(k,k);drawPot(oc,Object.assign({},p,{tilt:0}),g,{x:px,top:4,w:b.w,h:b.h,cx:px+b.w/2,fh:b.fh,bottom:4+b.h+b.fh});
+ const ox=b.x-px,oy=b.top-4;for(let i=0;i<off.width;i++){const xs=(i+.5)/k-px,t=(xs-b.w/2)/(b.w/2);ctx.drawImage(off,i,0,1,off.height,ox+i/k,oy-e*Math.min(1,t*t),1/k+.02,off.height/k)}}
+function drawPot(ctx,p,g,bo){const b=bo||potBox(p,g),u=Math.max(.7,b.w/260);if(!bo&&p.tilt>0&&!(p.shape==='png'&&S.png)){drawTilt(ctx,p,g,b);return}ctx.save();
  if(p.shape==='png'&&S.png){const ar=S.png.height/S.png.width;ctx.drawImage(S.png,b.x,b.top,b.w,p.pngFit?b.w*ar:b.h);ctx.restore();return}
  const T=p.tex&&texById(p.tex);let col=T?T.avg:tone(p.color,0,0,p.light||0,p.finish==='unglazed'?.8:p.finish==='gloss'?1.05:1);
  if(!T&&p.finish==='unglazed')col=tone(col,0,0,-.02);
@@ -250,7 +254,7 @@ function drawPot(ctx,p,g){const b=potBox(p,g),u=Math.max(.7,b.w/260);ctx.save();
  const bg=ctx.createLinearGradient(0,b.top+b.h*.6,0,b.top+b.h);bg.addColorStop(0,'rgba(0,0,0,0)');bg.addColorStop(1,'rgba(0,0,0,.2)');ctx.fillStyle=bg;ctx.fillRect(b.x,b.top,b.w,b.h);
  ctx.restore();
  bodyPath(ctx,p,b);ctx.strokeStyle='rgba(30,20,10,.5)';ctx.lineWidth=1.4*u;ctx.stroke();
- if(p.lip){const lh=b.h*(p.lip===1?.1:.22),lo=b.w*(p.lip===1?.008:.03);ctx.fillStyle=tone(col,0,0,.05);ctx.beginPath();ctx.roundRect?ctx.roundRect(b.x-lo,b.top-1,b.w+2*lo,lh,Math.min(lh/2,5*u)):ctx.rect(b.x-lo,b.top-1,b.w+2*lo,lh);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(b.x+b.w*.01,b.top+lh,b.w*.98,1.5*u)}
+ if(p.lip){const lh=b.h*(p.lip===1?.1:.22),lo=b.w*(p.lip===1?.008:.03)*(p.shape==='mokko'?0:1),mc=p.shape==='mokko'?Math.min(b.h*.42,b.w*.12)*(.45+.75*p.corner)*.7:0;if(mc){b.x+=mc;b.w-=2*mc}ctx.fillStyle=tone(col,0,0,.05);ctx.beginPath();ctx.roundRect?ctx.roundRect(b.x-lo,b.top-1,b.w+2*lo,lh,Math.min(lh/2,5*u)):ctx.rect(b.x-lo,b.top-1,b.w+2*lo,lh);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(0,0,0,.2)';ctx.fillRect(b.x+b.w*.01,b.top+lh,b.w*.98,1.5*u);if(mc){b.x-=mc;b.w+=2*mc}}
  ctx.restore()}
 
 /* ============ SCENE ============ */
@@ -312,12 +316,13 @@ function numField(label,get,set,ph){const i=h('input',{type:'number',step:'any',
 
 /* ============ CONTROLS ============ */
 const CD={
- shape:{l:'צורה',k:'sel',o:[['rect','מלבן'],['oval','אובל'],['round','עגול'],['png','כלי מתצלום']],q:'איזו צורה חוזרת על קו התנועה של הגזע, ואיזו מאזנת אותו?'},
+ shape:{l:'צורה',k:'sel',o:[['rect','מלבן'],['oval','אובל'],['round','עגול'],['mokko','מוקו (פינות מקופלות)'],['png','כלי מתצלום']],q:'איזו צורה חוזרת על קו התנועה של הגזע, ואיזו מאזנת אותו?'},
  len:{l:'אורך חזית',k:'rng',r:g=>[g.mx*.35,g.mx*1.3],f:(v,g)=>`${M(v,g)} · ${nf(v/g.mx*100,0)}% מהממד הגדול`,q:'באיזו חלופה נשאר לנוף חלל נשימה בצדדים, ובאיזו הנוף נראה יושב בכלי?'},
  wallPx:{l:'גובה דופן נראה',k:'rng',r:g=>[g.th*.25,g.th*3],f:(v,g)=>`${M(v,g)} · ${nf(v/g.th,2)}× עובי הגזע`,q:'באיזו חלופה הגזע נראה עבה יותר? באיזו העץ נראה מעוגן יותר?'},
  dx:{l:'הזזה אופקית ביחס לגזע',k:'rng',r:g=>[-g.mx*.6,g.mx*.6],f:(v,g)=>v===0?'במרכז':`${M(Math.abs(v),g)} ${v>0?'ימינה':'שמאלה'}`,q:'באיזו חלופה נשאר יותר חלל בצד שאליו העץ נע?'},
  dy:{l:'גובה שתילה (הורדת הכלי מתחת למצע)',k:'rng',r:g=>[-g.mx*.05,g.mx*.2],f:(v,g)=>v===0?'צמוד לקו המצע':M(Math.abs(v),g)+(v>0?' למטה':' למעלה — מכסה את הבסיס'),q:'באיזו חלופה הגזע נראה נטוע גבוה יותר, ואיזו נראית יציבה יותר?'},
  corner:{l:'עיגול פינות',k:'rng',r:()=>[0,1],st:.01,f:v=>nf(v*100,0)+'%',q:'באיזו חלופה הקו של הכלי רך יותר ביחס לקו הגזע?'},
+ tilt:{l:'פרספקטיבה (שפה קדמית בלבד)',k:'rng',r:()=>[0,1],st:.01,f:v=>v===0?'חזית ישרה':nf(v*100,0)+'%',q:'באיזו חלופה הכלי נראה כאילו מביטים בו מעט מלמעלה, ובאיזו הוא שטוח וישר?'},
  lip:{l:'שפה',k:'sel',o:[[0,'ללא'],[1,'דקה'],[2,'עבה ומודגשת']],q:'באיזו חלופה השפה מושכת יותר תשומת לב מהעץ?'},
  feet:{l:'רגליים',k:'sel',o:[[0,'ללא'],[1,'נמוכות'],[2,'גבוהות']],q:'באיזו חלופה הכלי נראה כבד יותר, ובאיזו העץ נראה מורם?'},
  tex:{l:'טקסטורה',k:'sel',o:()=>[['','צבע אחיד'],...S.texBank.map(t=>[t.id,t.name])],q:'באיזו חלופה הטקסטורה של הכלי מתחרה בקליפה של העץ?'},
@@ -507,8 +512,8 @@ function panel3(){const p=h('div',{class:'panel'}),G=S.goals;
    h('div',{class:'row',style:'margin-top:6px'},bt('בדוק עמדה מחוץ למרכז',()=>{const d=Math.sign(S.pts.mvB.x-S.pts.mvA.x);S.A.dx=d*S.A.len*.1;refresh()},()=>!(S.pts.mvA&&S.pts.mvB)),
     bt('גזע מפותל: עגול מול ישר',()=>{S.A.shape='oval';S.A.corner=.7;S.cmp={on:true,prop:'shape',val:'rect'};go(5)},()=>!G.twisted)),
    h('div',{style:'margin-top:8px'},exc))));
- const adv=h('details',{},h('summary',{},'פרטי צורה מתקדמים: גובה שתילה, פינות, שפה ורגליים'),h('div',{style:'margin-top:4px'},
-  ctl('dy',tgA),ctl('corner',tgA),ctl('lip',tgA),ctl('feet',tgA),
+ const adv=h('details',{},h('summary',{},'פרטי צורה מתקדמים: גובה שתילה, פרספקטיבה, פינות, שפה ורגליים'),h('div',{style:'margin-top:4px'},
+  ctl('dy',tgA),ctl('tilt',tgA),ctl('corner',tgA),ctl('lip',tgA),ctl('feet',tgA),
   h('div',{class:'muted',style:'margin-top:8px'},'קווי עזר'),chk('קצות הנוף',()=>S.gd.canopy,v=>S.gd.canopy=v),chk('קצות הכלי',()=>S.gd.pot,v=>S.gd.pot=v),chk('בסיס הגזע וקו המצע',()=>S.gd.base,v=>S.gd.base=v)));
  const pngRow=h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'כלי מתצלום (חיתוך רקע)'),(()=>{const b=h('button',{class:'btn sm',onclick:reopenCut},'ערוך חיתוך');bind(b,()=>{b.hidden=!(S.cut&&S.A&&S.A.shape==='png')});return b})(),(()=>{const c=chk('נעילת יחס',()=>S.A&&S.A.pngFit,v=>S.A.pngFit=v);bind(c,()=>{c.hidden=!(S.A&&S.A.shape==='png'&&S.png)});return c})());
  p.append(h('div',{class:'card vis'},adv));
