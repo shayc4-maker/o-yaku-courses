@@ -48,6 +48,7 @@ input[type=number],input[type=text],select,textarea{border:1px solid var(--stone
 input[type=color]{width:44px;height:32px;border:1px solid var(--stone-300);border-radius:4px;padding:2px;background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--stone-300);background:#fff;border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer}
+.shapebar{display:flex;gap:6px;align-items:center;flex:none}.shp{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid var(--stone-300);background:#fff;border-radius:6px;padding:4px 7px;font-size:11px;cursor:pointer;color:var(--stone-700,#555)}.shp svg{width:42px;height:24px;fill:#d9c3b4;stroke:#8a5a44;stroke-width:1.6}.shp.on{border-color:var(--clay-500);background:#fbeee9;color:var(--clay-700,#a33)}.shp.on svg{fill:#c9806a}
 .chip.on{background:var(--clay-500);border-color:var(--clay-500);color:#fff}
 .ptrow{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--stone-200);background:#fff;border-radius:4px;padding:6px 10px;cursor:pointer;text-align:start;font-size:14px;margin-bottom:5px}
 .ptrow.cur{border-color:var(--clay-500);background:var(--clay-50)}
@@ -65,7 +66,7 @@ canvas{display:block;touch-action:none}
 .alt canvas{width:100%;height:auto;max-height:34vh;object-fit:contain;background:var(--stone-100)}
 .frame{position:relative;width:fit-content;max-width:100%;margin:0 auto;background:#fff;border:1px solid var(--stone-200);border-radius:4px;overflow:hidden}
 #panelHost{position:absolute;top:10px;inset-inline-start:10px;width:min(340px,44%);max-height:calc(100% - 20px);overflow:auto;background:rgba(251,249,246,.96);border:1px solid var(--stone-300);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.2);padding:8px;z-index:3}
-.has-dock #panelHost{max-height:calc(100% - 150px)}
+.has-dock #panelHost{max-height:calc(100% - 175px)}
 #panelHost .card>details:first-child{border-top:0;margin-top:0;padding-top:0}#panelHost .ptrow{padding:2px 8px;margin-bottom:3px;font-size:13px}#panelHost .card h3{font-size:17px;margin-bottom:4px}#panelHost .muted{font-size:12px}#panelHost .card{padding:10px;margin-bottom:8px}#panelHost .card:last-child{margin-bottom:0}#panelHost .panel{gap:8px}
 .strip{display:flex;gap:8px;overflow-x:auto;flex:1 1 340px;padding:3px;min-width:0}.swb{flex:none;width:68px;border:2px solid var(--stone-300);border-radius:6px;background:#fff;padding:3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;line-height:1.1;text-align:center}.swb canvas{width:56px;height:56px;border-radius:3px}.swb.on{border-color:var(--clay-500);box-shadow:0 0 0 2px var(--clay-200)}
 .navbar{position:sticky;bottom:-8px;display:flex;gap:8px;justify-content:space-between;background:rgba(251,249,246,.98);padding:8px 0 2px;margin-top:8px;border-top:1px solid var(--stone-200)}.navbar .pri{margin-inline-start:auto}
@@ -517,7 +518,10 @@ function panel3(){const p=h('div',{class:'panel'}),G=S.goals;
   h('div',{class:'muted',style:'margin-top:8px'},'קווי עזר'),chk('קצות הנוף',()=>S.gd.canopy,v=>S.gd.canopy=v),chk('קצות הכלי',()=>S.gd.pot,v=>S.gd.pot=v),chk('בסיס הגזע וקו המצע',()=>S.gd.base,v=>S.gd.base=v)));
  const pngRow=h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'כלי מתצלום (חיתוך רקע)'),(()=>{const b=h('button',{class:'btn sm',onclick:reopenCut},'ערוך חיתוך');bind(b,()=>{b.hidden=!(S.cut&&S.A&&S.A.shape==='png')});return b})(),(()=>{const c=chk('נעילת יחס',()=>S.A&&S.A.pngFit,v=>S.A.pngFit=v);bind(c,()=>{c.hidden=!(S.A&&S.A.shape==='png'&&S.png)});return c})());
  p.append(h('div',{class:'card vis'},adv));
- $('#dock').append(ctl('shape',tgA),pngRow,ctl('len',tgA),ctl('wallPx',tgA),ctl('dx',tgA),chk('קווי עזר',()=>S.gd.canopy&&S.gd.pot&&S.gd.base,v=>{S.gd.canopy=S.gd.pot=S.gd.base=v}));
+ const SHP=[['rect','מלבן','<rect x="3" y="5" width="38" height="16" rx="2"/>'],['oval','אובל','<ellipse cx="22" cy="13" rx="19" ry="9"/>'],['round','עגול','<rect x="6" y="3" width="32" height="20" rx="10"/>'],['mokko','מוקו','<path d="M9 4H35A5 5 0 0 0 40 9V17A5 5 0 0 0 35 22H9A5 5 0 0 0 4 17V9A5 5 0 0 0 9 4Z"/>'],['png','מתצלום','<rect x="4" y="3" width="36" height="20" rx="2" fill="none"/><circle cx="14" cy="10" r="3"/><path d="M6 21l10-8 8 6 6-4 8 6z"/>']];
+ const shapeBar=h('div',{class:'shapebar',title:'צורת הכלי'});SHP.forEach(([v,t,svg])=>{const b=h('button',{class:'shp',type:'button',onclick:()=>{tgA.set('shape',v);refresh()}});b.innerHTML='<svg viewBox="0 0 44 26">'+svg+'</svg><span>'+t+'</span>';bind(b,()=>b.classList.toggle('on',!!S.A&&S.A.shape===v));shapeBar.append(b)});
+ const tl=ctl('tilt',tgA);bind(tl,()=>{tl.hidden=!(S.A&&S.A.shape!=='png')});
+ $('#dock').append(shapeBar,pngRow,tl,ctl('len',tgA),ctl('wallPx',tgA),ctl('dx',tgA),chk('קווי עזר',()=>S.gd.canopy&&S.gd.pot&&S.gd.base,v=>{S.gd.canopy=S.gd.pot=S.gd.base=v}));
  p.append(h('div',{class:'card fit'},h('div',{class:'eye'},'שיקול ב · התאמת גידול (נפרד מההמלצה החזותית)'),roBox(fitStatus),
   h('details',{},h('summary',{},'הזן מידות (לא חובה)'),h('div',{style:'margin-top:6px'},
    ...[['rbW','רוחב גוש שורשים (ס״מ)'],['rbD','עומק גוש שורשים (ס״מ)'],['inL','אורך פנימי של הכלי (ס״מ)'],['inFB','מלפנים לאחור, פנימי (ס״מ)'],['inD','עומק פנימי (ס״מ)'],['open','פתח הכלי (ס״מ)']].map(([k,l])=>numField(l,()=>S.fit[k],v=>S.fit[k]=v)),
