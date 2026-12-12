@@ -32,8 +32,7 @@ nav.steps{display:flex;gap:6px;flex:1;flex-wrap:wrap}
 .btn.sm{padding:3px 10px;font-size:13px}
 .btn.on{background:var(--stone-900);color:#fff;border-color:var(--stone-900)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-main{display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;padding:20px;max-width:1500px;margin:0 auto}
-aside{min-width:0}
+main{display:block;padding:0}
 .panel{display:none;flex-direction:column;gap:12px}.panel.on{display:flex}
 .card{background:var(--stone-0);border:1px solid var(--stone-200);border-radius:4px;padding:14px}
 .card h3{margin:0 0 8px;font-family:var(--font-display);font-weight:400;font-size:19px}
@@ -59,24 +58,32 @@ input[type=color]{width:44px;height:32px;border:1px solid var(--stone-300);borde
 .badge{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600}
 .b-ok{background:var(--moss-100);color:var(--moss-700)}.b-warn{background:var(--ochre-100);color:var(--ochre-700)}.b-info{background:var(--glaze-100);color:var(--glaze-700)}
 details{border-top:1px solid var(--stone-200);padding-top:8px;margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:14px}
-#stageWrap{position:relative;min-width:0}
+#stageWrap{position:relative;min-width:0;padding:10px 14px}
 .stage{background:var(--stone-0);border:1px solid var(--stone-200);border-radius:4px;padding:10px;position:relative}
 [hidden]{display:none!important}
-canvas{display:block;width:100%;height:auto;touch-action:none;border-radius:2px}
+canvas{display:block;touch-action:none}
+.alt canvas{width:100%;height:auto;max-height:34vh;object-fit:contain;background:var(--stone-100)}
+.frame{position:relative;width:fit-content;max-width:100%;margin:0 auto;background:#fff;border:1px solid var(--stone-200);border-radius:4px;overflow:hidden}
+#panelHost{position:absolute;top:10px;inset-inline-start:10px;width:min(340px,44%);max-height:calc(100% - 20px);overflow:auto;background:rgba(251,249,246,.96);border:1px solid var(--stone-300);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.2);padding:8px;z-index:3}
+.has-dock #panelHost{max-height:calc(100% - 128px)}
+#panelHost .card>details:first-child{border-top:0;margin-top:0;padding-top:0}#panelHost .ptrow{padding:2px 8px;margin-bottom:3px;font-size:13px}#panelHost .card h3{font-size:17px;margin-bottom:4px}#panelHost .muted{font-size:12px}#panelHost .card{padding:10px;margin-bottom:8px}#panelHost .card:last-child{margin-bottom:0}#panelHost .panel{gap:8px}
+.dock{position:absolute;bottom:10px;inset-inline:10px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.96);border:1px solid var(--stone-300);border-radius:6px;padding:8px 14px;box-shadow:0 6px 24px rgba(0,0,0,.2);z-index:3}
+.dock .ctl{margin:0;flex:1 1 180px}.dock .row{flex:none}
+#banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--stone-900);color:#fff;border-radius:99px;padding:6px 16px;font-size:14px;font-weight:600;z-index:2;pointer-events:none;white-space:nowrap}
+#cmpCtl .panel.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin-top:12px}
 #drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:420px;border:2px dashed var(--stone-300);border-radius:4px;text-align:center;padding:20px;background:var(--stone-100)}
 #drop.over{border-color:var(--clay-500);background:var(--clay-50)}
 .cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .alt{background:var(--stone-0);border:1px solid var(--stone-200);border-radius:4px;padding:10px;min-width:0}.alt.sel{border-color:var(--clay-500);box-shadow:0 0 0 2px var(--clay-200)}
 .alt h4{margin:0 0 6px;font-family:var(--font-display);font-weight:400;font-size:18px}
-.q{background:var(--ochre-100);border-radius:4px;padding:8px 10px;margin-top:8px;font-weight:600;font-size:14px}
-.toolbar{position:absolute;top:18px;inset-inline-start:18px;display:flex;gap:6px}
+.q{background:var(--ochre-100);border-radius:4px;padding:6px 10px;margin-top:6px;font-weight:600;font-size:13px}
+.toolbar{position:absolute;top:10px;inset-inline-end:10px;display:flex;gap:6px;z-index:3}
 .modal{position:fixed;inset:0;background:rgba(27,25,23,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.modal.on{display:flex}
 .modal .box{background:#fff;border-radius:6px;max-width:960px;width:100%;max-height:92vh;overflow:auto;padding:16px}
 .modal img{width:100%;height:auto;display:block;border:1px solid var(--stone-200)}
 textarea{min-height:90px;resize:vertical}
 .warn{color:var(--clay-700);font-size:13px}
-@media(min-width:901px){#mainStage{position:sticky;top:76px}}
-@media(max-width:900px){main{grid-template-columns:1fr;padding:10px}.cmpgrid{grid-template-columns:1fr}}
+@media(max-width:900px){#panelHost,.dock{position:static;width:auto;max-height:none;border-radius:0;box-shadow:none;overflow:visible}.has-dock #panelHost{max-height:none}.frame{width:auto}#banner{top:50px}#cmpCtl .panel.on{grid-template-columns:1fr}.cmpgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -86,13 +93,12 @@ textarea{min-height:90px;resize:vertical}
  <button class="btn" id="demoBtn">הדגמה מסומנת</button>
 </header>
 <main>
- <aside id="side"></aside>
  <section id="stageWrap">
   <div id="drop"><div style="font-family:var(--font-display);font-size:24px;font-weight:300">גרור לכאן צילום חזית של העץ</div>
    <div class="muted">גם כשהעץ כבר שתול בכלי. התמונה נשארת בדפדפן ולא נשלחת לשום מקום.</div>
    <div class="row"><label class="btn pri" for="file">בחר צילום</label><button class="btn" id="demoBtn2">או נסה הדגמה</button></div></div>
-  <div class="stage" id="mainStage" hidden><canvas id="main"></canvas><div class="toolbar" id="tb"></div></div>
-  <div class="cmpgrid" id="cmp" hidden></div>
+  <div class="frame" id="mainStage" hidden><canvas id="main"></canvas><div class="toolbar" id="tb"></div><div id="banner" hidden></div><div id="panelHost"></div><div class="dock" id="dock" hidden></div></div>
+  <div id="cmpWrap" hidden><div class="cmpgrid" id="cmp"></div><div id="cmpCtl"></div></div>
  </section>
 </main>
 <input type="file" id="file" accept="image/*" hidden>
@@ -130,7 +136,7 @@ const PDEF=[
  {k:'mvB',t:'תנועה: כיוון (קצה החץ)',c:'#7E4FA0',s:'ת״'},
  {k:'branch',t:'ענף נמוך (קצה)',c:'#2E7D6B',s:'ענ׳'}];
 const REQ=PDEF.filter(p=>p.req).map(p=>p.k);
-const S={step:1,src:null,W:0,H:0,pts:{},placing:null,tool:'points',mask:null,maskVer:0,grow:3,brush:34,tol:22,protect:true,protW:1.8,showOrig:false,bg:'#e9e5dc',undo:[],
+const S={step:1,panelOpen:true,src:null,W:0,H:0,pts:{},placing:null,tool:'points',mask:null,maskVer:0,grow:3,brush:34,tol:22,protect:true,protW:1.8,showOrig:false,bg:'#e9e5dc',undo:[],
  cal:{kind:'height',cm:''},goals:{type:'upright',purpose:'',feature:'',species:'',twisted:false,stand:false,standCm:''},
  A:null,cmp:{on:false,prop:'wallPx',val:null},gd:{canopy:true,pot:true,base:true},sampled:null,png:null,
  fit:{rbW:'',rbD:'',inL:'',inFB:'',inD:'',open:'',angle:'',anchor:false,drain:false,water:''},
@@ -250,10 +256,11 @@ function drawMarks(ctx,g,u){const p=S.pts;ctx.save();ctx.lineWidth=1.4*u;
  if(S.protect&&g&&S.tool!=='points'){const r=protRect(g);ctx.setLineDash([4*u,4*u]);ctx.strokeStyle='#5A6650';ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.setLineDash([]);label(ctx,'אזור מוגן',r.x+r.w/2,r.y-4*u,u,'#5A6650')}
  PDEF.forEach(d=>{const q=p[d.k];if(!q)return;ctx.fillStyle=d.c;ctx.strokeStyle='#fff';ctx.lineWidth=2*u;ctx.beginPath();ctx.arc(q.x,q.y,7*u,0,7);ctx.fill();ctx.stroke();label(ctx,d.s,q.x,q.y-11*u,u,d.c)});ctx.restore()}
 
+function fitCanvas(c){const av=innerHeight-($('header').offsetHeight||62)-26,cw=$('#stageWrap').clientWidth-28,ar=c.width/c.height;const w=Math.max(280,Math.min(cw,av*ar));c.style.width=w+'px';c.style.height=(w/ar)+'px'}
 function sizeCanvas(c,maxPx){const st=stage(),k=Math.min(1.5,maxPx/Math.max(st.w,st.h));const w=Math.round(st.w*k),h=Math.round(st.h*k);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return k}
 function paintAll(){if(!S.src)return;const main=$('#main'),mc=main.getContext('2d');
- const showMain=S.step!==4;$('#mainStage').hidden=!showMain;$('#cmp').hidden=showMain;
- if(showMain){const k=sizeCanvas(main,1500);const r=main.getBoundingClientRect(),u=r.width?stage().w/r.width:1/k;
+ const showMain=S.step!==4;$('#mainStage').hidden=!showMain;$('#cmpWrap').hidden=showMain;
+ if(showMain){const k=sizeCanvas(main,1500);fitCanvas(main);const r=main.getBoundingClientRect(),u=r.width?stage().w/r.width:1/k;
   renderScene(mc,k,{orig:S.showOrig,maskEdit:['brush','erase','rect'].includes(S.tool)&&!S.showOrig,pot:S.step===3&&S.A&&!S.showOrig?S.A:null,guides:S.step===3&&!S.showOrig,marks:S.step<=3,u,rect:S.rectDrag});}
  else paintCmp()}
 function paintCmp(){const A=S.A,B=altB(),g=geo();[['A',A],['B',B]].forEach(([n,p])=>{const c=$('#cv'+n);if(!c)return;const k=sizeCanvas(c,900);renderScene(c.getContext('2d'),k,{pot:p,guides:S.gd.on&&!!p,u:1/k*1.3})})}
@@ -333,7 +340,7 @@ const STEPS=['תמונה','סימון','התאמה','השוואה'];
 function stepOk(i){return i<=2||(has(REQ)&&S.src)}
 function go(n){if(n>=3&&!stepOk(n)){n=2}S.step=n;if(n>=3&&has(REQ)&&!S.A)S.A=newPot(geo());if(n!==2)S.tool=n===3&&S.tool==='sample'?'sample':'points';
  [...$('#steps').children].forEach((b,i)=>{b.classList.toggle('on',i+1===n);b.disabled=!stepOk(i+1)});[...document.querySelectorAll('.panel')].forEach((p,i)=>p.classList.toggle('on',i+1===n));
- if(n===4)buildCompare();$('#drop').hidden=!!S.src;if(!S.src){$('#mainStage').hidden=true;$('#cmp').hidden=true}refresh()}
+ if(n===4)buildCompare();$('#drop').hidden=!!S.src;if(!S.src){$('#mainStage').hidden=true;$('#cmpWrap').hidden=true}refresh()}
 
 function panel1(){const p=h('div',{class:'panel'});
  p.append(h('div',{class:'card'},h('div',{class:'eye'},'שלב 1 · תמונה'),h('h3',{},'העלה צילום חזית'),
@@ -438,8 +445,8 @@ function panel3(){const p=h('div',{class:'panel'}),G=S.goals;
   ctl('color',tgA),ctl('light',tgA),ctl('finish',tgA),ctl('texture',tgA),
   h('div',{class:'muted',style:'margin-top:8px'},'קווי עזר'),chk('קצות הנוף',()=>S.gd.canopy,v=>S.gd.canopy=v),chk('קצות הכלי',()=>S.gd.pot,v=>S.gd.pot=v),chk('בסיס הגזע וקו המצע',()=>S.gd.base,v=>S.gd.base=v)));
  const pngRow=h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'העלה כלי שקוף (PNG)'),chk('שמור יחס',()=>S.A&&S.A.pngFit,v=>S.A.pngFit=v));bind(pngRow,()=>{pngRow.hidden=!(S.A&&S.A.shape==='png')});
- p.append(h('div',{class:'card vis'},h('h3',{},'הכלי'),ctl('shape',tgA),pngRow,ctl('len',tgA),ctl('wallPx',tgA),ctl('dx',tgA),
-  chk('הצג קווי עזר',()=>S.gd.canopy&&S.gd.pot&&S.gd.base,v=>{S.gd.canopy=S.gd.pot=S.gd.base=v}),h('div',{class:'muted'},'אפשר גם לגרור את הכלי ישירות על התמונה.'),adv));
+ p.append(h('div',{class:'card vis'},adv));
+ $('#dock').append(ctl('shape',tgA),pngRow,ctl('len',tgA),ctl('wallPx',tgA),ctl('dx',tgA),chk('קווי עזר',()=>S.gd.canopy&&S.gd.pot&&S.gd.base,v=>{S.gd.canopy=S.gd.pot=S.gd.base=v}));
  p.append(h('div',{class:'card fit'},h('div',{class:'eye'},'שיקול ב · התאמת גידול (נפרד מההמלצה החזותית)'),roBox(fitStatus),
   h('details',{},h('summary',{},'הזן מידות (לא חובה)'),h('div',{style:'margin-top:6px'},
    ...[['rbW','רוחב גוש שורשים (ס״מ)'],['rbD','עומק גוש שורשים (ס״מ)'],['inL','אורך פנימי של הכלי (ס״מ)'],['inFB','מלפנים לאחור, פנימי (ס״מ)'],['inD','עומק פנימי (ס״מ)'],['open','פתח הכלי (ס״מ)']].map(([k,l])=>numField(l,()=>S.fit[k],v=>S.fit[k]=v)),
@@ -452,7 +459,7 @@ function panel3(){const p=h('div',{class:'panel'}),G=S.goals;
 function buildCompare(){const A=S.A,g=geo();if(!A||!g)return;if(!S.cmp.on){S.cmp={on:true,prop:'wallPx',val:A.wallPx}}
  const cmp=$('#cmp');cmp.innerHTML='';
  ['A','B'].forEach(n=>{const card=h('div',{class:'alt'},h('h4',{},n==='A'?'חלופה א׳':'חלופה ב׳'),h('canvas',{id:'cv'+n}),roBox(()=>{const p=n==='A'?S.A:altB(),g=geo();if(!p||!g)return'';const m=metrics(p,g);
-   return rl('אורך חזית',`${M(p.len,g)} · ${nf(m.lenR*100,0)}%`)+rl('גובה דופן',`${M(p.wallPx,g)} · ${nf(m.wallR,2)}× גזע`)+rl('מיקום הגזע בכלי',`${nf(m.frac*100,0)}% משמאל`)+rl('חלל שמאל / ימין',`${M(m.gapL,g)} / ${M(m.gapR,g)}`)+rl('בליטת ענפים (ש / י)',`${m.overL>0?M(m.overL,g):'—'} / ${m.overR>0?M(m.overR,g):'—'}`)}),
+   return rl('אורך · דופן',`${M(p.len,g)} (${nf(m.lenR*100,0)}%) · ${M(p.wallPx,g)} (${nf(m.wallR,1)}× גזע)`)+rl('מיקום הגזע · חלל ש׳/י׳',`${nf(m.frac*100,0)}% · ${M(m.gapL,g)} / ${M(m.gapR,g)}`)+rl('בליטת ענפים ש׳/י׳',`${m.overL>0?M(m.overL,g):'—'} / ${m.overR>0?M(m.overR,g):'—'}`)}),
    h('div',{class:'q'},bind(h('span'),function(){})),h('label',{class:'row',style:'margin-top:8px'},bind(h('input',{type:'radio',name:'pick',onchange:()=>{S.pick=n;refresh()}}),function(){}),'בחרתי בחלופה הזו'));
   bind(card,()=>card.classList.toggle('sel',S.pick===n));cmp.append(card);
   const q=card.querySelector('.q span');bind(q,()=>{q.textContent=CD[S.cmp.prop].q});
@@ -508,7 +515,7 @@ function copyPack(){const t=buildPack(),box=$('#modalBox');box.innerHTML='';cons
 /* ============ INIT ============ */
 function init(){
  const nav=$('#steps');STEPS.forEach((t,i)=>nav.append(h('button',{class:'stepbtn',onclick:()=>go(i+1)},h('i',{},i+1),t)));
- const side=$('#side');const p1=panel1(),p2=panel2(),p3=panel3(),p4=panel4();fixBgInput(p1);fixPanel4(p4);[p1,p2,p3,p4].forEach(p=>side.append(p));
+ const side=$('#panelHost');const p1=panel1(),p2=panel2(),p3=panel3(),p4=panel4();fixBgInput(p1);fixPanel4(p4);[p1,p2,p3].forEach(p=>side.append(p));$('#cmpCtl').append(p4);
  $('#file').addEventListener('change',e=>loadFile(e.target.files[0]));
  $('#pngfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{S.png=i;S.A.shape='png';refresh()};i.src=u});
  $('#demoBtn').onclick=$('#demoBtn2').onclick=loadDemo;
@@ -516,8 +523,11 @@ function init(){
  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.remove('over')}));dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
  $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')});
  bind(nav,()=>[...nav.children].forEach((b,i)=>{b.disabled=!stepOk(i+1)}));
- bindCanvas();addEventListener('resize',draw);S.gd.on=false;
- const tb=$('#tb');tb.append(bind(h('button',{class:'btn sm',onclick:()=>{S.showOrig=!S.showOrig;refresh()}},'מקור'),function(){}));const ob=tb.firstChild;bind(ob,()=>{ob.classList.toggle('on',S.showOrig);ob.textContent=S.showOrig?'חזור לתצוגה':'הצג מקור'});
+ bindCanvas();addEventListener('resize',draw);
+ const host=$('#panelHost'),dock=$('#dock');bind(host,()=>{host.hidden=!(S.step<=3&&S.panelOpen);$('#mainStage').classList.toggle('has-dock',S.step===3&&!!S.A)});bind(dock,()=>{dock.hidden=!(S.step===3&&S.A)});
+ const bn=$('#banner');bind(bn,()=>{let t='';if(S.step<=3){if(S.tool==='sample')t='לחץ על התמונה כדי לדגום צבע';else if(S.tool==='brush'||S.tool==='erase')t='צייר על הכלי הישן';else if(S.tool==='rect')t='גרור מלבן על הכלי הישן';else if(S.step===2&&S.placing)t=HINTS[S.placing];else if(S.step===3)t='אפשר לגרור את הכלי ישירות על התמונה'}bn.textContent=t;bn.hidden=!t});
+S.gd.on=false;
+ const tb=$('#tb');const pt=h('button',{class:'btn sm',onclick:()=>{S.panelOpen=!S.panelOpen;refresh()}});bind(pt,()=>{pt.textContent=S.panelOpen?'הסתר אפשרויות':'הצג אפשרויות';pt.hidden=S.step>3});tb.append(pt);tb.append(h('button',{class:'btn sm',onclick:()=>{S.showOrig=!S.showOrig;refresh()}},'מקור'));const ob=tb.lastChild;bind(ob,()=>{ob.classList.toggle('on',S.showOrig);ob.textContent=S.showOrig?'חזור לתצוגה':'הצג מקור'});
  go(1)}
 init();
 </script>
