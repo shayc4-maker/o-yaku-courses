@@ -510,7 +510,7 @@ function panel3(){const p=h('div',{class:'panel'}),G=S.goals;
  const adv=h('details',{},h('summary',{},'פרטי צורה מתקדמים: גובה שתילה, פינות, שפה ורגליים'),h('div',{style:'margin-top:4px'},
   ctl('dy',tgA),ctl('corner',tgA),ctl('lip',tgA),ctl('feet',tgA),
   h('div',{class:'muted',style:'margin-top:8px'},'קווי עזר'),chk('קצות הנוף',()=>S.gd.canopy,v=>S.gd.canopy=v),chk('קצות הכלי',()=>S.gd.pot,v=>S.gd.pot=v),chk('בסיס הגזע וקו המצע',()=>S.gd.base,v=>S.gd.base=v)));
- const pngRow=h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'כלי מתצלום (חיתוך רקע)'),(()=>{const b=h('button',{class:'btn sm',onclick:reopenCut},'ערוך חיתוך');bind(b,()=>{b.hidden=!(S.cut&&S.A&&S.A.shape==='png')});return b})(),(()=>{const c=chk('שמור יחס',()=>S.A&&S.A.pngFit,v=>S.A.pngFit=v);bind(c,()=>{c.hidden=!(S.A&&S.A.shape==='png'&&S.png)});return c})());
+ const pngRow=h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'כלי מתצלום (חיתוך רקע)'),(()=>{const b=h('button',{class:'btn sm',onclick:reopenCut},'ערוך חיתוך');bind(b,()=>{b.hidden=!(S.cut&&S.A&&S.A.shape==='png')});return b})(),(()=>{const c=chk('נעילת יחס',()=>S.A&&S.A.pngFit,v=>S.A.pngFit=v);bind(c,()=>{c.hidden=!(S.A&&S.A.shape==='png'&&S.png)});return c})());
  p.append(h('div',{class:'card vis'},adv));
  $('#dock').append(ctl('shape',tgA),pngRow,ctl('len',tgA),ctl('wallPx',tgA),ctl('dx',tgA),chk('קווי עזר',()=>S.gd.canopy&&S.gd.pot&&S.gd.base,v=>{S.gd.canopy=S.gd.pot=S.gd.base=v}));
  p.append(h('div',{class:'card fit'},h('div',{class:'eye'},'שיקול ב · התאמת גידול (נפרד מההמלצה החזותית)'),roBox(fitStatus),
@@ -578,33 +578,45 @@ async function exportCmp(){const g=geo(),A=S.A,B=altB();if(!g||!B)return;try{awa
 function reopenCut(){if(S.cut)buildCutEditor(null,S.cut)}
 function openCutEditor(file){const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);buildCutEditor(im)};im.src=u}
 function erodeA(a,w,hh,r){let cur=a;for(let i=0;i<r;i++){const nx=cur.slice();for(let y=1;y<hh-1;y++)for(let x=1;x<w-1;x++){const k=y*w+x;if(cur[k]&&(!cur[k-1]||!cur[k+1]||!cur[k-w]||!cur[k+w]))nx[k]=0}cur=nx}return cur}
-function buildCutEditor(im,sv){let w,hh,org;if(sv){w=sv.w;hh=sv.h;org=sv.org}else{const k=Math.min(1,900/Math.max(im.width,im.height));w=Math.round(im.width*k);hh=Math.round(im.height*k);org=document.createElement('canvas');org.width=w;org.height=hh;org.getContext('2d').drawImage(im,0,0,w,hh)}
- const od=org.getContext('2d').getImageData(0,0,w,hh).data;
- const al=new Uint8Array(w*hh).fill(255);let hasT=false;if(sv){al.set(sv.al);hasT=true}else for(let i=0;i<w*hh;i++)if(od[i*4+3]<250){al[i]=od[i*4+3];hasT=true}
- const E=Object.assign({mode:'wand',tol:22,brush:24,edge:1},sv?sv.E:{});E.hist=[];E.mode='wand';
+function buildCutEditor(im,sv){let w,hh,org,base;if(sv){w=sv.w;hh=sv.h;org=sv.org;base=sv.org0||sv.org}else{const k=Math.min(1,900/Math.max(im.width,im.height));w=Math.round(im.width*k);hh=Math.round(im.height*k);org=document.createElement('canvas');org.width=w;org.height=hh;org.getContext('2d').drawImage(im,0,0,w,hh);base=org}
+ let od=org.getContext('2d').getImageData(0,0,w,hh).data;
+ let al=new Uint8Array(w*hh).fill(255);let hasT=false;if(sv){al.set(sv.al);hasT=true}else for(let i=0;i<w*hh;i++)if(od[i*4+3]<250){al[i]=od[i*4+3];hasT=true}
+ const E=Object.assign({mode:'wand',tol:22,brush:24,edge:1,stretch:100},sv?sv.E:{});E.hist=[];E.mode='wand';
+ const bw=base.width,bh=base.height;let q=sv&&sv.q?sv.q.map(a=>a.slice()):[[.08*bw,.08*bh],[.92*bw,.08*bh],[.92*bw,.92*bh],[.08*bw,.92*bh]],qd=-1;
  const view=h('canvas',{style:'width:100%;max-width:760px;display:block;margin:0 auto;cursor:crosshair;touch-action:none;background:repeating-conic-gradient(#d8d4cc 0% 25%,#f4f1ec 0% 50%) 0 0/20px 20px;border:1px solid var(--stone-300)'});view.width=w;view.height=hh;
  const note=h('div',{class:'muted',style:'margin-top:6px'},'לחץ על הרקע כדי להסיר אותו. אם נשארו אזורים (למשל צל מתחת לכלי), לחץ עליהם שוב. השתמש ב״מחק״ ו״שחזר״ לתיקון עדין.');
  const full=()=>{const a=erodeA(al,w,hh,E.edge),id=new ImageData(w,hh);for(let i=0;i<w*hh;i++){id.data[i*4]=od[i*4];id.data[i*4+1]=od[i*4+1];id.data[i*4+2]=od[i*4+2];id.data[i*4+3]=a[i]}return{id,a}};
- let rq=0;const render=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;view.getContext('2d').putImageData(full().id,0,0)})};
+ let rq=0;const render=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;const c=view.getContext('2d');if(E.mode==='persp'){c.clearRect(0,0,view.width,view.height);c.drawImage(base,0,0);const r=view.getBoundingClientRect(),k=r.width?view.width/r.width:1;c.lineWidth=2*k;c.strokeStyle='#C74C50';c.fillStyle='rgba(199,76,80,.12)';c.beginPath();q.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.closePath();c.fill();c.stroke();q.forEach(a=>{c.beginPath();c.arc(a[0],a[1],9*k,0,7);c.fillStyle='#fff';c.fill();c.stroke()})}else{if(view.width!==w||view.height!==hh){view.width=w;view.height=hh}c.putImageData(full().id,0,0)}})};
  const snap=()=>{E.hist.push(al.slice());if(E.hist.length>12)E.hist.shift()};
  const wand=(sx,sy)=>{sx=clamp(sx|0,0,w-1);sy=clamp(sy|0,0,hh-1);const s0=(sy*w+sx)*4,sr=od[s0],sg=od[s0+1],sb=od[s0+2],T=E.tol*3,vis=new Uint8Array(w*hh),q=new Int32Array(w*hh);let qh=0,qt=0;q[qt++]=sy*w+sx;vis[sy*w+sx]=1;
   while(qh<qt){const i=q[qh++],x=i%w,y=(i/w)|0,pr=od[i*4],pg=od[i*4+1],pb=od[i*4+2];al[i]=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=hh)continue;const j=ny*w+nx;if(vis[j])continue;const o=j*4;
    const ds=Math.abs(od[o]-sr)+Math.abs(od[o+1]-sg)+Math.abs(od[o+2]-sb),dp=Math.abs(od[o]-pr)+Math.abs(od[o+1]-pg)+Math.abs(od[o+2]-pb);if(ds<=T*2.2&&dp<=T*.6){vis[j]=1;q[qt++]=j}}}};
  const auto=()=>{snap();[[2,2],[w-3,2],[2,hh-3],[w-3,hh-3],[w>>1,2],[w>>1,hh-3],[2,hh>>1],[w-3,hh>>1]].forEach(([x,y])=>{if(al[y*w+x])wand(x,y)});render()};
  const paint=(x,y)=>{const r=E.brush,v=E.mode==='erase'?0:255;for(let yy=Math.max(0,y-r|0);yy<Math.min(hh,y+r+1);yy++)for(let xx=Math.max(0,x-r|0);xx<Math.min(w,x+r+1);xx++)if((xx-x)**2+(yy-y)**2<=r*r)al[yy*w+xx]=v};
- const pt=e=>{const r=view.getBoundingClientRect();return[(e.clientX-r.left)/r.width*w,(e.clientY-r.top)/r.height*hh]};let down=false;
- view.addEventListener('pointerdown',e=>{view.setPointerCapture(e.pointerId);const[x,y]=pt(e);snap();if(E.mode==='wand')wand(x,y);else{down=true;paint(x,y)}render()});
- view.addEventListener('pointermove',e=>{if(down){const[x,y]=pt(e);paint(x,y);render()}});view.addEventListener('pointerup',()=>{down=false});
- const mb=(m,t)=>{const b=h('button',{class:'btn sm',type:'button',onclick:()=>{E.mode=m;mods.forEach(f=>f())}},t);const f=()=>b.classList.toggle('on',E.mode===m);mods.push(f);f();return b};const mods=[];
+ const pt=e=>{const r=view.getBoundingClientRect();return[(e.clientX-r.left)/r.width*view.width,(e.clientY-r.top)/r.height*view.height]};let down=false;
+ view.addEventListener('pointerdown',e=>{view.setPointerCapture(e.pointerId);const[x,y]=pt(e);if(E.mode==='persp'){const k=view.width/view.getBoundingClientRect().width;let bd=30*k;qd=-1;q.forEach((a,i)=>{const d=Math.hypot(a[0]-x,a[1]-y);if(d<bd){bd=d;qd=i}});return}snap();if(E.mode==='wand')wand(x,y);else{down=true;paint(x,y)}render()});
+ view.addEventListener('pointermove',e=>{if(E.mode==='persp'){if(qd>=0&&e.buttons){const[x,y]=pt(e);q[qd]=[clamp(x,0,bw),clamp(y,0,bh)];render()}return}if(down){const[x,y]=pt(e);paint(x,y);render()}});view.addEventListener('pointerup',()=>{down=false;qd=-1});
+ const homog=(P)=>{const[x0,y0]=P[0],[x1,y1]=P[1],[x2,y2]=P[2],[x3,y3]=P[3],dx1=x1-x2,dx2=x3-x2,dy1=y1-y2,dy2=y3-y2,sx=x0-x1+x2-x3,sy=y0-y1+y2-y3;let g=0,hh2=0,a,b,d,e;
+  if(Math.abs(sx)<1e-9&&Math.abs(sy)<1e-9){a=x1-x0;b=x2-x1;d=y1-y0;e=y2-y1;return{a,b,c:x0,d,e,f:y0,g:0,h:0}}
+  const den=dx1*dy2-dy1*dx2;g=(sx*dy2-sy*dx2)/den;hh2=(dx1*sy-dy1*sx)/den;return{a:x1-x0+g*x1,b:x3-x0+hh2*x3,c:x0,d:y1-y0+g*y1,e:y3-y0+hh2*y3,f:y0,g,h:hh2}};
+ const useOrg=(c,na)=>{org=c;w=c.width;hh=c.height;od=c.getContext('2d').getImageData(0,0,w,hh).data;al=new Uint8Array(w*hh).fill(255);E.hist=[];E.mode='wand';mods.forEach(f=>f());pr.hidden=true;view.width=w;view.height=hh;if(na)auto();else render()};
+ const applyPersp=()=>{const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);let W=(d(q[0],q[1])+d(q[3],q[2]))/2,H=(d(q[0],q[3])+d(q[1],q[2]))/2*E.stretch/100;const k=Math.min(1,900/Math.max(W,H));W=Math.max(20,Math.round(W*k));H=Math.max(20,Math.round(H*k));
+  const sd=base.getContext('2d').getImageData(0,0,bw,bh).data,o=document.createElement('canvas');o.width=W;o.height=H;const oc=o.getContext('2d'),oi=oc.createImageData(W,H),M2=homog(q);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=(x+.5)/W,v=(y+.5)/H,z=M2.g*u+M2.h*v+1,sx=(M2.a*u+M2.b*v+M2.c)/z-.5,sy=(M2.d*u+M2.e*v+M2.f)/z-.5,ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy,o4=(y*W+x)*4;
+   for(let ch=0;ch<4;ch++){const g2=(xx,yy)=>sd[(clamp(yy,0,bh-1)*bw+clamp(xx,0,bw-1))*4+ch];oi.data[o4+ch]=g2(ix,iy)*(1-fx)*(1-fy)+g2(ix+1,iy)*fx*(1-fy)+g2(ix,iy+1)*(1-fx)*fy+g2(ix+1,iy+1)*fx*fy}}
+  oc.putImageData(oi,0,0);useOrg(o,false)};
+ const resetPersp=()=>{useOrg(base,true)};
+ const mb=(m,t)=>{const b=h('button',{class:'btn sm',type:'button',onclick:()=>{E.mode=m;mods.forEach(f=>f());if(m==='persp'){view.width=bw;view.height=bh;note.textContent='גרור את 4 הפינות אל פינות הכלי בתצלום (שמאל־עליון, ימין־עליון, ימין־תחתון, שמאל־תחתון), ואז לחץ ״החל יישור״.'}else{view.width=w;view.height=hh}pr.hidden=m!=='persp';render()}},t);const f=()=>b.classList.toggle('on',E.mode===m);mods.push(f);f();return b};const mods=[];
  const sl=(t,min,max,key)=>{const v=h('span',{class:'val'},String(E[key])),i=h('input',{type:'range',min,max,value:E[key],oninput:()=>{E[key]=+i.value;v.textContent=i.value;if(key==='edge')render()}});return h('div',{class:'ctl'},h('label',{},t),v,i)};
+ const pr=h('div',{class:'row',style:'align-items:end;margin-top:8px',hidden:true},h('button',{class:'btn sm pri',type:'button',onclick:applyPersp},'החל יישור'),h('button',{class:'btn sm',type:'button',onclick:resetPersp},'בטל יישור'),h('div',{style:'flex:1;min-width:150px'},sl('מתיחת גובה אחרי היישור (%)',60,160,'stretch')));
  const finish=()=>{const{id,a}=full();let x0=w,y0=hh,x1=-1,y1=-1;for(let y=0;y<hh;y++)for(let x=0;x<w;x++)if(a[y*w+x]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(x1<x0){note.textContent='לא נשאר כלי בתמונה. שחזר או התחל מחדש.';note.style.color='var(--clay-700)';return}
   const t=document.createElement('canvas');t.width=w;t.height=hh;t.getContext('2d').putImageData(id,0,0);const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(t,x0,y0,c.width,c.height,0,0,c.width,c.height);
-  S.cut={org,w,h:hh,al:al.slice(),E:{tol:E.tol,brush:E.brush,edge:E.edge}};S.png=c;if(S.A){S.A.shape='png';S.A.pngFit=true;S.A.wallPx=S.A.len*c.height/c.width}$('#modal').classList.remove('on');refresh()};
+  S.cut={org,org0:base,q:q.map(a=>a.slice()),w,h:hh,al:al.slice(),E:{tol:E.tol,brush:E.brush,edge:E.edge,stretch:E.stretch}};S.png=c;if(S.A){S.A.shape='png';S.A.pngFit=true;S.A.wallPx=S.A.len*c.height/c.width}$('#modal').classList.remove('on');refresh()};
  const box=$('#modalBox');box.innerHTML='';
  box.append(h('div',{class:'eye'},'כלי מתצלום'),h('h3',{style:'margin:0 0 8px;font-family:var(--font-display);font-weight:400'},'חיתוך רקע'),
-  h('div',{class:'row',style:'margin-bottom:8px'},mb('wand','הסר רקע בלחיצה'),mb('erase','מחק'),mb('restore','שחזר'),h('button',{class:'btn sm',onclick:auto},'זהה רקע אוטומטית'),h('button',{class:'btn sm',onclick:()=>{if(E.hist.length){al.set(E.hist.pop());render()}}},'בטל'),h('button',{class:'btn sm',onclick:()=>{snap();al.fill(255);render()}},'התחל מחדש')),
-  view,note,h('div',{class:'row',style:'align-items:end'},h('div',{style:'flex:1;min-width:150px'},sl('רגישות ההסרה',5,70,'tol')),h('div',{style:'flex:1;min-width:150px'},sl('גודל מברשת',4,80,'brush')),h('div',{style:'flex:1;min-width:150px'},sl('ליטוש קצה (px)',0,4,'edge'))),
+  h('div',{class:'row',style:'margin-bottom:8px'},mb('wand','הסר רקע בלחיצה'),mb('erase','מחק'),mb('restore','שחזר'),mb('persp','יישר פרספקטיבה'),h('button',{class:'btn sm',onclick:auto},'זהה רקע אוטומטית'),h('button',{class:'btn sm',onclick:()=>{if(E.hist.length){al.set(E.hist.pop());render()}}},'בטל'),h('button',{class:'btn sm',onclick:()=>{snap();al.fill(255);render()}},'התחל מחדש')),
+  view,note,pr,h('div',{class:'row',style:'align-items:end'},h('div',{style:'flex:1;min-width:150px'},sl('רגישות ההסרה',5,70,'tol')),h('div',{style:'flex:1;min-width:150px'},sl('גודל מברשת',4,80,'brush')),h('div',{style:'flex:1;min-width:150px'},sl('ליטוש קצה (px)',0,4,'edge'))),
   h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn pri',onclick:finish},'השתמש ככלי'),h('button',{class:'btn',onclick:()=>$('#modal').classList.remove('on')},'ביטול')));
  $('#modal').classList.add('on');if(!hasT)auto();else render()}
 function presentBlob(blob,name){const url=URL.createObjectURL(blob);const box=$('#modalBox');box.innerHTML='';
