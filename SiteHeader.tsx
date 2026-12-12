@@ -5,9 +5,27 @@ import type { Navigate, PageId } from '../../types/route';
 import { NAV, WRAP } from './constants';
 import { Logo } from './Logo';
 
+// Hidden tools link: not shown to visitors. Enable on a device by opening any page with ?preview=1
+// (remembered in localStorage); disable with ?preview=0.
+function usePreview(): boolean {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('preview');
+      if (q === '1') localStorage.setItem('oy_preview', '1');
+      if (q === '0') localStorage.removeItem('oy_preview');
+      setOn(localStorage.getItem('oy_preview') === '1');
+    } catch {
+      setOn(false);
+    }
+  }, []);
+  return on;
+}
+
 export function SiteHeader({ page, onNavigate }: { page: PageId; onNavigate: Navigate }) {
   const mobile = useMobile();
   const [open, setOpen] = useState(false);
+  const preview = usePreview();
   useEffect(() => {
     setOpen(false);
   }, [page]);
@@ -50,6 +68,11 @@ export function SiteHeader({ page, onNavigate }: { page: PageId; onNavigate: Nav
                 {n.label}
               </a>
             ))}
+            {preview ? (
+              <a href="/pot-picker/" style={{ fontSize: 'var(--text-sm)', fontWeight: 600, border: 0, paddingBottom: 3, color: 'var(--text-muted)' }}>
+                בחירת כלי
+              </a>
+            ) : null}
           </nav>
         )}
         <span style={{ flex: 1 }} />
@@ -84,6 +107,14 @@ export function SiteHeader({ page, onNavigate }: { page: PageId; onNavigate: Nav
               {n.label}
             </a>
           ))}
+          {preview ? (
+            <a
+              href="/pot-picker/"
+              style={{ display: 'flex', alignItems: 'center', minHeight: 48, padding: '0 var(--space-2)', fontSize: 'var(--text-md)', fontWeight: 600, border: 0, color: 'var(--text-heading)' }}
+            >
+              בחירת כלי
+            </a>
+          ) : null}
         </nav>
       ) : null}
     </header>
