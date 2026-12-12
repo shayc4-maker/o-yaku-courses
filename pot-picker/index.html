@@ -105,7 +105,7 @@ textarea{min-height:90px;resize:vertical}
  </section>
 </main>
 <input type="file" id="file" accept="image/*" hidden>
-<input type="file" id="pngfile" accept="image/png" hidden>
+<input type="file" id="pngfile" accept="image/*" hidden>
 <input type="file" id="texfile" accept="image/*" hidden>
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 
@@ -182,8 +182,8 @@ function geo(){if(!has(REQ))return null;const p=S.pts;
 const M=(px,g)=>g.scale?`כ־${nf(px*g.scale)} ס״מ`:`${nf(px/g.mx*100,0)}%`;
 const Mr=(px,g)=>g.scale?`≈ ${nf(px*g.scale,0)}`:`${nf(px/g.mx*100,0)}%`;
 function stage(){const px=Math.round(.18*S.W),pb=Math.round(.2*S.H);return{x0:-px,y0:0,w:S.W+2*px,h:S.H+pb}}
-function potBox(p,g){const cx=g.cx+p.dx,top=g.by+p.dy,w=p.len,h=p.wallPx,fh=p.feet?h*(p.feet===1?.18:.38):0;return{x:cx-w/2,top,w,h,cx,fh,bottom:top+h+fh}}
-function metrics(p,g){const b=potBox(p,g);return{b,gapL:g.cx-b.x,gapR:b.x+b.w-g.cx,frac:(g.cx-b.x)/b.w,overL:b.x-g.left,overR:g.right-(b.x+b.w),lenR:p.len/g.mx,wallR:p.wallPx/g.th}}
+function potBox(p,g){const cx=g.cx+p.dx,top=g.by+p.dy,w=p.len;let h=p.wallPx;const png=p.shape==='png'&&S.png;if(png&&p.pngFit)h=w*S.png.height/S.png.width;const fh=png?0:(p.feet?h*(p.feet===1?.18:.38):0);return{x:cx-w/2,top,w,h,cx,fh,bottom:top+h+fh}}
+function metrics(p,g){const b=potBox(p,g);return{b,gapL:g.cx-b.x,gapR:b.x+b.w-g.cx,frac:(g.cx-b.x)/b.w,overL:b.x-g.left,overR:g.right-(b.x+b.w),lenR:p.len/g.mx,wallR:b.h/g.th}}
 const altB=()=>S.A&&S.cmp.on?Object.assign({},S.A,{[S.cmp.prop]:S.cmp.val}):null;
 function newPot(g){const len=(g.lo+g.hi)/2;return{shape:'rect',len,wallPx:g.th,dx:0,dy:0,corner:.15,lip:1,feet:0,tex:'',texScale:1,color:'#8a5a44',light:0,finish:'matte',texture:'smooth',pngFit:true}}
 
@@ -309,7 +309,7 @@ function numField(label,get,set,ph){const i=h('input',{type:'number',step:'any',
 
 /* ============ CONTROLS ============ */
 const CD={
- shape:{l:'צורה',k:'sel',o:[['rect','מלבן'],['oval','אובל'],['round','עגול'],['png','PNG שלי']],q:'איזו צורה חוזרת על קו התנועה של הגזע, ואיזו מאזנת אותו?'},
+ shape:{l:'צורה',k:'sel',o:[['rect','מלבן'],['oval','אובל'],['round','עגול'],['png','כלי מתצלום']],q:'איזו צורה חוזרת על קו התנועה של הגזע, ואיזו מאזנת אותו?'},
  len:{l:'אורך חזית',k:'rng',r:g=>[g.mx*.35,g.mx*1.3],f:(v,g)=>`${M(v,g)} · ${nf(v/g.mx*100,0)}% מהממד הגדול`,q:'באיזו חלופה נשאר לנוף חלל נשימה בצדדים, ובאיזו הנוף נראה יושב בכלי?'},
  wallPx:{l:'גובה דופן נראה',k:'rng',r:g=>[g.th*.25,g.th*3],f:(v,g)=>`${M(v,g)} · ${nf(v/g.th,2)}× עובי הגזע`,q:'באיזו חלופה הגזע נראה עבה יותר? באיזו העץ נראה מעוגן יותר?'},
  dx:{l:'הזזה אופקית ביחס לגזע',k:'rng',r:g=>[-g.mx*.6,g.mx*.6],f:(v,g)=>v===0?'במרכז':`${M(Math.abs(v),g)} ${v>0?'ימינה':'שמאלה'}`,q:'באיזו חלופה נשאר יותר חלל בצד שאליו העץ נע?'},
@@ -330,7 +330,7 @@ function ctl(key,tg){const d=CD[key],g0=()=>geo();const wrap=h('div',{class:'ctl
  else{inp=h('input',{type:'color',style:'grid-column:1/3;width:100%',oninput:()=>{tg.set(key,inp.value);refresh()}})}
  wrap.append(inp);
  return bind(wrap,()=>{const g=g0();if(!g||(tg===tgA&&!S.A))return;const v=tg.get(key);if(d.k==='rng'){const[a,b]=d.r(g);inp.min=a;inp.max=b;inp.step=d.st||1;inp.value=v;val.textContent=d.f(v,g)}else inp.value=v})}
-const tgA={get:k=>S.A[k],set:(k,v)=>{S.A[k]=v;if(k==='shape'&&v==='png'&&!S.png)$('#pngfile').click()}};
+const tgA={get:k=>S.A[k],set:(k,v)=>{S.A[k]=v;if(k==='shape'&&v==='png'&&!S.png){S.A.shape='rect';$('#pngfile').click()}}};
 const tgB={get:k=>S.cmp.val,set:(k,v)=>{S.cmp.val=v}};
 
 /* ============ POINTS / MASK ACTIONS ============ */
@@ -502,7 +502,7 @@ function panel3(){const p=h('div',{class:'panel'}),G=S.goals;
  const adv=h('details',{},h('summary',{},'פרטי צורה מתקדמים: גובה שתילה, פינות, שפה ורגליים'),h('div',{style:'margin-top:4px'},
   ctl('dy',tgA),ctl('corner',tgA),ctl('lip',tgA),ctl('feet',tgA),
   h('div',{class:'muted',style:'margin-top:8px'},'קווי עזר'),chk('קצות הנוף',()=>S.gd.canopy,v=>S.gd.canopy=v),chk('קצות הכלי',()=>S.gd.pot,v=>S.gd.pot=v),chk('בסיס הגזע וקו המצע',()=>S.gd.base,v=>S.gd.base=v)));
- const pngRow=h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'העלה כלי שקוף (PNG)'),chk('שמור יחס',()=>S.A&&S.A.pngFit,v=>S.A.pngFit=v));bind(pngRow,()=>{pngRow.hidden=!(S.A&&S.A.shape==='png')});
+ const pngRow=h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>$('#pngfile').click()},'כלי מתצלום (חיתוך רקע)'),(()=>{const c=chk('שמור יחס',()=>S.A&&S.A.pngFit,v=>S.A.pngFit=v);bind(c,()=>{c.hidden=!(S.A&&S.A.shape==='png'&&S.png)});return c})());
  p.append(h('div',{class:'card vis'},adv));
  $('#dock').append(ctl('shape',tgA),pngRow,ctl('len',tgA),ctl('wallPx',tgA),ctl('dx',tgA),chk('קווי עזר',()=>S.gd.canopy&&S.gd.pot&&S.gd.base,v=>{S.gd.canopy=S.gd.pot=S.gd.base=v}));
  p.append(h('div',{class:'card fit'},h('div',{class:'eye'},'שיקול ב · התאמת גידול (נפרד מההמלצה החזותית)'),roBox(fitStatus),
@@ -566,6 +566,38 @@ async function exportCmp(){const g=geo(),A=S.A,B=altB();if(!g||!B)return;try{awa
  y+=wrapText(x,(chk.join(' · ')||'התאמת השורשים נדרשת לבדיקה')+(S.extra?' · '+S.extra:''),W-pad,y,W-pad*2,28)*28;
  const out=document.createElement('canvas');out.width=W;out.height=Math.min(c.height,y+40);out.getContext('2d').drawImage(c,0,0);const o=out.getContext('2d');o.fillStyle='#8C8479';o.font='400 14px Assistant,sans-serif';o.direction='rtl';o.textAlign='right';o.fillText('נוצר בכלי הבחירה של O-YAKU · הדמיה בלבד, לא תחליף לבדיקת שורשים בפועל',W-pad,out.height-14);
  window.__exportSize=[out.width,out.height];out.toBlob(bl=>presentBlob(bl,'o-yaku-compare.png'),'image/png')}
+/* ===== CUT-OUT EDITOR: tool from a pot photo ===== */
+function openCutEditor(file){const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);buildCutEditor(im)};im.src=u}
+function erodeA(a,w,hh,r){let cur=a;for(let i=0;i<r;i++){const nx=cur.slice();for(let y=1;y<hh-1;y++)for(let x=1;x<w-1;x++){const k=y*w+x;if(cur[k]&&(!cur[k-1]||!cur[k+1]||!cur[k-w]||!cur[k+w]))nx[k]=0}cur=nx}return cur}
+function buildCutEditor(im){const k=Math.min(1,900/Math.max(im.width,im.height)),w=Math.round(im.width*k),hh=Math.round(im.height*k);
+ const org=document.createElement('canvas');org.width=w;org.height=hh;org.getContext('2d').drawImage(im,0,0,w,hh);const od=org.getContext('2d').getImageData(0,0,w,hh).data;
+ const al=new Uint8Array(w*hh).fill(255);let hasT=false;for(let i=0;i<w*hh;i++)if(od[i*4+3]<250){al[i]=od[i*4+3];hasT=true}
+ const E={mode:'wand',tol:22,brush:24,edge:1,hist:[]};
+ const view=h('canvas',{style:'width:100%;max-width:760px;display:block;margin:0 auto;cursor:crosshair;touch-action:none;background:repeating-conic-gradient(#d8d4cc 0% 25%,#f4f1ec 0% 50%) 0 0/20px 20px;border:1px solid var(--stone-300)'});view.width=w;view.height=hh;
+ const note=h('div',{class:'muted',style:'margin-top:6px'},'לחץ על הרקע כדי להסיר אותו. אם נשארו אזורים (למשל צל מתחת לכלי), לחץ עליהם שוב. השתמש ב״מחק״ ו״שחזר״ לתיקון עדין.');
+ const full=()=>{const a=erodeA(al,w,hh,E.edge),id=new ImageData(w,hh);for(let i=0;i<w*hh;i++){id.data[i*4]=od[i*4];id.data[i*4+1]=od[i*4+1];id.data[i*4+2]=od[i*4+2];id.data[i*4+3]=a[i]}return{id,a}};
+ let rq=0;const render=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;view.getContext('2d').putImageData(full().id,0,0)})};
+ const snap=()=>{E.hist.push(al.slice());if(E.hist.length>12)E.hist.shift()};
+ const wand=(sx,sy)=>{sx=clamp(sx|0,0,w-1);sy=clamp(sy|0,0,hh-1);const s0=(sy*w+sx)*4,sr=od[s0],sg=od[s0+1],sb=od[s0+2],T=E.tol*3,vis=new Uint8Array(w*hh),q=new Int32Array(w*hh);let qh=0,qt=0;q[qt++]=sy*w+sx;vis[sy*w+sx]=1;
+  while(qh<qt){const i=q[qh++],x=i%w,y=(i/w)|0,pr=od[i*4],pg=od[i*4+1],pb=od[i*4+2];al[i]=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=w||ny>=hh)continue;const j=ny*w+nx;if(vis[j])continue;const o=j*4;
+   const ds=Math.abs(od[o]-sr)+Math.abs(od[o+1]-sg)+Math.abs(od[o+2]-sb),dp=Math.abs(od[o]-pr)+Math.abs(od[o+1]-pg)+Math.abs(od[o+2]-pb);if(ds<=T*2.2&&dp<=T*.6){vis[j]=1;q[qt++]=j}}}};
+ const auto=()=>{snap();[[2,2],[w-3,2],[2,hh-3],[w-3,hh-3],[w>>1,2],[w>>1,hh-3],[2,hh>>1],[w-3,hh>>1]].forEach(([x,y])=>{if(al[y*w+x])wand(x,y)});render()};
+ const paint=(x,y)=>{const r=E.brush,v=E.mode==='erase'?0:255;for(let yy=Math.max(0,y-r|0);yy<Math.min(hh,y+r+1);yy++)for(let xx=Math.max(0,x-r|0);xx<Math.min(w,x+r+1);xx++)if((xx-x)**2+(yy-y)**2<=r*r)al[yy*w+xx]=v};
+ const pt=e=>{const r=view.getBoundingClientRect();return[(e.clientX-r.left)/r.width*w,(e.clientY-r.top)/r.height*hh]};let down=false;
+ view.addEventListener('pointerdown',e=>{view.setPointerCapture(e.pointerId);const[x,y]=pt(e);snap();if(E.mode==='wand')wand(x,y);else{down=true;paint(x,y)}render()});
+ view.addEventListener('pointermove',e=>{if(down){const[x,y]=pt(e);paint(x,y);render()}});view.addEventListener('pointerup',()=>{down=false});
+ const mb=(m,t)=>{const b=h('button',{class:'btn sm',type:'button',onclick:()=>{E.mode=m;mods.forEach(f=>f())}},t);const f=()=>b.classList.toggle('on',E.mode===m);mods.push(f);f();return b};const mods=[];
+ const sl=(t,min,max,key)=>{const v=h('span',{class:'val'},String(E[key])),i=h('input',{type:'range',min,max,value:E[key],oninput:()=>{E[key]=+i.value;v.textContent=i.value;if(key==='edge')render()}});return h('div',{class:'ctl'},h('label',{},t),v,i)};
+ const finish=()=>{const{id,a}=full();let x0=w,y0=hh,x1=-1,y1=-1;for(let y=0;y<hh;y++)for(let x=0;x<w;x++)if(a[y*w+x]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<x0){note.textContent='לא נשאר כלי בתמונה. שחזר או התחל מחדש.';note.style.color='var(--clay-700)';return}
+  const t=document.createElement('canvas');t.width=w;t.height=hh;t.getContext('2d').putImageData(id,0,0);const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(t,x0,y0,c.width,c.height,0,0,c.width,c.height);
+  S.png=c;if(S.A){S.A.shape='png';S.A.pngFit=true;S.A.wallPx=S.A.len*c.height/c.width}$('#modal').classList.remove('on');refresh()};
+ const box=$('#modalBox');box.innerHTML='';
+ box.append(h('div',{class:'eye'},'כלי מתצלום'),h('h3',{style:'margin:0 0 8px;font-family:var(--font-display);font-weight:400'},'חיתוך רקע'),
+  h('div',{class:'row',style:'margin-bottom:8px'},mb('wand','הסר רקע בלחיצה'),mb('erase','מחק'),mb('restore','שחזר'),h('button',{class:'btn sm',onclick:auto},'זהה רקע אוטומטית'),h('button',{class:'btn sm',onclick:()=>{if(E.hist.length){al.set(E.hist.pop());render()}}},'בטל'),h('button',{class:'btn sm',onclick:()=>{snap();al.fill(255);render()}},'התחל מחדש')),
+  view,note,h('div',{class:'row',style:'align-items:end'},h('div',{style:'flex:1;min-width:150px'},sl('רגישות ההסרה',5,70,'tol')),h('div',{style:'flex:1;min-width:150px'},sl('גודל מברשת',4,80,'brush')),h('div',{style:'flex:1;min-width:150px'},sl('ליטוש קצה (px)',0,4,'edge'))),
+  h('div',{class:'row',style:'margin-top:10px'},h('button',{class:'btn pri',onclick:finish},'השתמש ככלי'),h('button',{class:'btn',onclick:()=>$('#modal').classList.remove('on')},'ביטול')));
+ $('#modal').classList.add('on');if(!hasT)auto();else render()}
 function presentBlob(blob,name){const url=URL.createObjectURL(blob);const box=$('#modalBox');box.innerHTML='';
   const dl=h('a',{class:'btn pri',href:url,download:name},'הורד PNG'),cp=h('button',{class:'btn',onclick:async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);cp.textContent='הועתק ✓'}catch(e){cp.textContent='ההעתקה נחסמה — לחץ ארוך על התמונה לשמירה'}}},'העתק תמונה');
   dl.addEventListener('click',async ev=>{try{if(window.claude){const d=await window.claude.use('downloads');if(d){ev.preventDefault();await d.save({filename:name,data:blob})}}}catch(e){}});
@@ -583,7 +615,7 @@ function init(){
  const nb=h('div',{class:'navbar'}),bk=h('button',{class:'btn'}),nx=h('button',{class:'btn pri'});nb.append(bk,nx);side.append(nb);
  bind(nb,()=>{const n=navState();nb.hidden=!n;if(!n)return;bk.hidden=!n.back;if(n.back){bk.textContent=n.back[0];bk.onclick=n.back[1]}nx.textContent=n.next;nx.disabled=!n.ok;nx.onclick=n.go;nx.classList.toggle('pulse',!!n.pulse||(n.ok&&S.step===2&&S.sub2==='pts'))});
  $('#file').addEventListener('change',e=>loadFile(e.target.files[0]));
- $('#pngfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{S.png=i;S.A.shape='png';refresh()};i.src=u});
+ $('#pngfile').addEventListener('change',e=>{const f=e.target.files[0];if(f)openCutEditor(f);e.target.value=''});
  $('#demoBtn').onclick=$('#demoBtn2').onclick=loadDemo;
  const dz=$('#stageWrap');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.add('over')}));
  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.remove('over')}));dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
